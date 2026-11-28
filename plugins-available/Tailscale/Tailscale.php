@@ -26,21 +26,20 @@ class Tailscale implements PluginInterface
     private string $icon;
     private string $binPath;
     private string $hostname;
-    private bool $btnRefresh;
-    private bool $btnNext;
-    private bool $btnBack;
-    private bool $btnNextSave;
-    private bool $btnSave;
-    private bool $btnLogout;
-    private bool $btnService;
-    private bool $btnStopUsing;
-    private bool $btnRevokeNode;
-    private bool $createNode;
-    private bool $existingNode;
-    private bool $advertiseNode;
-    private bool $pendingNode;
-    private bool $pendingSubnet;
-    private bool $usingNode;
+    private bool $btnRefresh = false;
+    private bool $btnNext = false;
+    private bool $btnBack = false;
+    private bool $btnNextSave = false;
+    private bool $btnLogout = false;
+    private bool $btnService = false;
+    private bool $btnStopUsing = false;
+    private bool $btnRevokeNode = false;
+    private bool $createNode = false;
+    private bool $existingNode = false;
+    private bool $advertiseNode = false;
+    private bool $pendingNode = false;
+    private bool $pendingSubnet = false;
+    private bool $usingNode = false;
     private string $exitNodeAddress = '';
     private ?string $backendState = null;
 
@@ -55,21 +54,6 @@ class Tailscale implements PluginInterface
         $this->icon = 'ra-tailscale';
         $this->binPath = '/usr/bin/tailscale';
         $this->hostname = $system->hostname();
-        $this->btnRefresh = false;
-        $this->btnNext = false;
-        $this->btnBack = false;
-        $this->btnNextSave = false;
-        $this->btnSave = false;
-        $this->btnLogout = false;
-        $this->btnService = false;
-        $this->btnStopUsing = false;
-        $this->btnRevokeNode = false;
-        $this->createNode = false;
-        $this->existingNode = false;
-        $this->advertiseNode = false;
-        $this->pendingNode = false;
-        $this->pendingSubnet = false;
-        $this->usingNode = false;
 
         if ($loaded = self::loadData()) {
             $this->advertiseNode = $loaded->advertiseNode;
@@ -263,7 +247,6 @@ class Tailscale implements PluginInterface
                 'content' => $content,
                 'btnRefresh' => $this->btnRefresh,
                 'btnNext' => $this->btnNext,
-                'btnSave' => $this->btnSave,
                 'btnNextSave' => $this->btnNextSave,
                 'btnBack' => $this->btnBack,
                 'btnLogout' => $this->btnLogout,
@@ -449,8 +432,8 @@ class Tailscale implements PluginInterface
                     $content = $this->renderDialog('using', compact('magicHostname'));
                     $this->btnStopUsing = true;
                 } elseif ($this->existingNode) {
-                    $nodeOptions = $this->getExitNodeOptions();
                     $suggested = $this->getSuggestedExitNode();
+                    $nodeOptions = $this->getExitNodeOptions($suggested);
                     $subnet = $this->getInterfaceSubnet($_SESSION['ap_interface']);
                     $content = $this->renderDialog('select', compact('nodeOptions', 'suggested', 'subnet'));
                     if (!empty($nodeOptions)) {
@@ -554,13 +537,14 @@ class Tailscale implements PluginInterface
     /**
      * Retrieves a list of options for a given node
      *
+     * @param string|null $suggested the suggested node, resolved when omitted
      * @return array $options
      */
-    public function getExitNodeOptions(): array
+    public function getExitNodeOptions(?string $suggested = null): array
     {
 
         $nodes = $this->getExitNodes();
-        $suggested = $this->getSuggestedExitNode();
+        $suggested ??= $this->getSuggestedExitNode();
         $options = [];
         foreach ($nodes as $node) {
             if (
