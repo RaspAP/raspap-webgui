@@ -184,13 +184,14 @@ class Tailscale implements PluginInterface
                     $this->persistData();
                 } elseif (isset($_POST['revokeNode'])) {
                     $status->addMessage('Attempting to revoke exit node', 'info');
-                    $this->revokeExitNode(); // stop advertising exit node
-                    $success = $this->tailscaleLogout();
-                    if ($success) {
-                        $status->addMessage('Disconnected from tailscale and expired node key', 'success');
-                        $this->setServiceStatus('down');
+                    if ($this->revokeExitNode()) {
+                        $status->addMessage('Device is no longer advertised as an exit node', 'success');
+                        $this->createNode = false;
+                        $this->advertiseNode = false;
+                        $this->pendingNode = false;
+                        $this->persistData();
                     } else {
-                        $status->addMessage('Unable to disconnect from tailscale', 'danger');
+                        $status->addMessage('Unable to revoke exit node', 'danger');
                     }
                 } elseif (isset($_POST['revertSave'])) {
                     $this->createNode = false;
@@ -233,6 +234,8 @@ class Tailscale implements PluginInterface
             }
 
             // check for expected binary
+            $content = '';
+            $serviceLog = '';
             if (!file_exists($this->binPath)) {
                 $installPage = 'https://tailscale.com/kb/1174/install-debian-bookworm';
                 $status->addMessage(sprintf(_('Expected tailscale binary not found at: %s'), $this->binPath), 'warning');
@@ -379,6 +382,7 @@ class Tailscale implements PluginInterface
      */
     public function handleStateChange($state, $status): array
     {
+        $content = '';
         if ($state === 'needs_login') {
             $this->setServiceStatus('up'); // Tailscale must be up to fetch AuthURL
             $state = $this->getLoginStatus();
@@ -423,7 +427,6 @@ class Tailscale implements PluginInterface
             }
         } elseif ($state === 'logged_in' && $this->pendingSubnet) {
             $address = $this->getIPv4();
-            $exitNodeIP = $_POST['exit_node'];
             if ($this->validIPv4($address)) {
                 ob_start();
                 include 'templates/dialogs/subnet.php';
@@ -466,8 +469,11 @@ class Tailscale implements PluginInterface
             $this->btnService = true;
             $this->pendingNode = true;
             $this->persistData();
-        } elseif ($state === 'logged_in_exit_node' && $this->createNode) {
-            $status->addMessage('Device approved and activated as a Tailscale exit node', 'success');
+        } elseif ($state === 'logged_in_exit_node') {
+            if ($this->createNode) {
+                $status->addMessage('Device approved and activated as a Tailscale exit node', 'success');
+                $this->createNode = false;
+            }
             $address = $this->getIPv4();
             ob_start();
             include 'templates/dialogs/active.php';
@@ -478,7 +484,10 @@ class Tailscale implements PluginInterface
             $this->advertiseNode = false;
             $this->pendingNode = false;
             $this->persistData();
-
+        }
+        if ($content === '') {
+            $content = sprintf(_("Unable to determine the Tailscale device state. Choose <strong>%s</strong> to continue."), _("Refresh"));
+            $this->btnRefresh = true;
         }
         return [
             'content' => $content,
@@ -493,7 +502,7 @@ class Tailscale implements PluginInterface
      */
     public function getIPv4(): string
     {
-        $cmd = escapeshellcmd($this->binPath). ' ip --4';
+        $cmd = 'sudo ' . escapeshellcmd($this->binPath) . ' ip --4';
         $response = shell_exec($cmd);
         return trim($response);
     }
@@ -516,8 +525,8 @@ class Tailscale implements PluginInterface
      */
     public function getExitNodes(): array
     {
-        $output = shell_exec('tailscale exit-node list');
-        $lines = array_filter(explode("\n", $output));
+        $output = shell_exec('sudo ' . escapeshellcmd($this->binPath) . ' exit-node list');
+        $lines = array_filter(explode("\n", (string) $output));
 
         $nodes = [];
         foreach ($lines as $line) {
@@ -538,7 +547,6 @@ class Tailscale implements PluginInterface
                 ];
             }
         }
-        $nodes[] = compact('ip', 'hostname', 'country', 'city', 'status');
         return $nodes;
     }
 
@@ -580,8 +588,8 @@ class Tailscale implements PluginInterface
      */
     public function getSuggestedExitNode(): ?string
     {
-        $output = shell_exec('tailscale exit-node suggest');
-        if (preg_match('/Suggested exit node:\s+([\w\.-]+)/', $output, $matches)) {
+        $output = shell_exec('sudo ' . escapeshellcmd($this->binPath) . ' exit-node suggest');
+        if (preg_match('/Suggested exit node:\s+([\w\.-]+)/', (string) $output, $matches)) {
             return rtrim($matches[1], '.'); // strip trailing dot in hostname
         }
         return null;
@@ -594,15 +602,19 @@ class Tailscale implements PluginInterface
      */
     public function advertiseExitNode(): bool
     {
-        $cmd = 'sudo ' .escapeshellcmd($this->binPath). ' up --advertise-exit-node';
+        $cmd = 'sudo ' . escapeshellcmd($this->binPath) . ' set --advertise-exit-node';
         exec($cmd, $output, $exitCode);
+
+        if ($exitCode !== 0) {
+            return false;
+        }
 
         // the tailscale CLI initiates the request silently and requires manual approval via the admin console.
         // this pending state is inferred with a flag here.
         $this->pendingNode = true;
         $this->persistData();
 
-        return $exitCode === 0;
+        return true;
     }
 
     /**
@@ -610,13 +622,9 @@ class Tailscale implements PluginInterface
      *
      * @return boolean
      */
-    public function revokeExitNode(?string $ipv4address = null): bool
+    public function revokeExitNode(): bool
     {
         $cmd = 'sudo ' . escapeshellcmd($this->binPath) . ' set --advertise-exit-node=false';
-        exec($cmd, $output, $exitCode);
-        usleep(100000); // sleep 100ms
-
-        $cmd = 'sudo ' . escapeshellcmd($this->binPath) . ' up';
         exec($cmd, $output, $exitCode);
 
         return $exitCode === 0;
@@ -627,46 +635,37 @@ class Tailscale implements PluginInterface
      *
      * @param string|null $ipv4address optional. if null, unsets the exit node
      * @param string|null $subnet optional. CIDR subnet to advertise
-     * @param bool|null $allowLan optional
-     * @param bool|null $acceptDNS optional
-     * @param bool|null $acceptRoutes optional
-     * @param bool|null $forceReauth optional
+     * @param bool $allowLan optional
+     * @param bool $acceptDNS optional
+     * @param bool $acceptRoutes optional
+     * @param bool $forceReauth optional
      * @return string|null hostname if setting an exit node, null when unsetting
      */
     public function setExitNode(
         ?string $ipv4address = null,
         ?string $subnet = null,
-        ?bool $allowLan = null,
-        ?bool $acceptDNS = null,
-        ?bool $acceptRoutes = null,
-        ?bool $forceReauth = null
+        bool $allowLan = false,
+        bool $acceptDNS = false,
+        bool $acceptRoutes = false,
+        bool $forceReauth = false
         ): ?string
     {
-        $cmd = 'sudo ' . escapeshellcmd($this->binPath) . ' up';
+        $cmd = 'sudo ' . escapeshellcmd($this->binPath) . ' set';
 
-        if ($ipv4address !== null) {
-            $cmd .= ' --exit-node=' . escapeshellarg($ipv4address);
-
-            if ($subnet !== null) {
-                $cmd .= ' --advertise-routes=' . escapeshellarg($subnet);
-            }
-            if ($allowLan) {
-                $cmd .= ' --exit-node-allow-lan-access';
-            }
-            if ($acceptDNS) {
-                $cmd .= ' --accept-dns';
-            }
-            if ($acceptRoutes) {
-                $cmd .= ' --accept-routes';
-            }
-            if ($forceReauth) {
-                $cmd .= ' --force-reauth';
-            }
-            $cmd .= ' --reset';
+        if ($ipv4address === null) {
+            $cmd .= ' --exit-node='; // clear the exit node, leave other preferences alone
         } else {
-            $cmd .= ' --reset'; // clear the exit node and reset defaults
+            $cmd .= ' --exit-node=' . escapeshellarg($ipv4address);
+            $cmd .= ' --advertise-routes=' . escapeshellarg((string) $subnet);
+            $cmd .= ' --exit-node-allow-lan-access' . ($allowLan ? '' : '=false');
+            $cmd .= ' --accept-dns' . ($acceptDNS ? '' : '=false');
+            $cmd .= ' --accept-routes' . ($acceptRoutes ? '' : '=false');
         }
         exec($cmd, $output, $exitCode);
+
+        if ($forceReauth) {
+            exec('sudo ' . escapeshellcmd($this->binPath) . ' up --force-reauth', $output, $exitCode);
+        }
         return $exitCode === 0 && $ipv4address !== null ? $this->getDnsHostname() : null;
     }
 
@@ -771,7 +770,7 @@ class Tailscale implements PluginInterface
      */
     public function getTailscaleStatusRaw(): string
     {
-        $cmd = escapeshellcmd($this->binPath). ' status';
+        $cmd = 'sudo ' . escapeshellcmd($this->binPath) . ' status';
         exec($cmd, $response, $exitCode);
 
         if ($exitCode === 0) {
