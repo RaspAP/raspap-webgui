@@ -112,6 +112,7 @@ class Tailscale implements PluginInterface
                         $this->pendingSubnet = false;
                         $this->usingNode = true;
                         $this->persistData();
+                        break;
                     }
                     if (isset($_POST['exit_node'])) {
                         $ipv4address = $_POST['exit_node'];
@@ -120,8 +121,8 @@ class Tailscale implements PluginInterface
 
                             $subnet = null;
                             $allowLan = false;
-                            $allowDNS = false;
-                            $allowRoutes = false;
+                            $acceptDNS = false;
+                            $acceptRoutes = false;
                             $forceReauth = false;
 
                             if (isset($_POST['optSubnetRoute'])) {
@@ -140,15 +141,15 @@ class Tailscale implements PluginInterface
                                 $allowLan = true;
                             }
                             if (isset($_POST['optAllowDNS'])) {
-                                $allowDNS = true;
+                                $acceptDNS = true;
                             }
                             if (isset($_POST['optAllowRoutes'])) {
-                                $allowRoutes = true;
+                                $acceptRoutes = true;
                             }
                             if (isset($_POST['optForceReauth'])) {
                                 $forceReauth = true;
                             }
-                            $magicHostname = $this->setExitNode($ipv4address, $subnet, $allowLan, $allowDNS, $allowRoutes, $forceReauth);
+                            $magicHostname = $this->setExitNode($ipv4address, $subnet, $allowLan, $acceptDNS, $acceptRoutes, $forceReauth);
 
                             $status->addMessage('Device configured to use exit node at '.$ipv4address, 'success');
                             $status->addMessage('Other devices in your tailnet can reach this host at '.$magicHostname, 'success');
