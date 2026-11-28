@@ -42,6 +42,7 @@ class Tailscale implements PluginInterface
     private bool $pendingSubnet;
     private bool $usingNode;
     private string $exitNodeAddress = '';
+    private ?string $backendState = null;
 
     public function __construct(string $pluginPath, string $pluginName)
     {
@@ -303,18 +304,45 @@ class Tailscale implements PluginInterface
     }
 
     /**
+     * Renders a dialog template from the plugin's templates/dialogs directory
+     *
+     * @param string $name
+     * @param array $__data variables made available to the template
+     * @return string
+     */
+    private function renderDialog(string $name, array $__data = []): string
+    {
+        extract($__data);
+        ob_start();
+        include "templates/dialogs/{$name}.php";
+        return ob_get_clean();
+    }
+
+    /**
+     * Builds a privileged tailscale command line
+     *
+     * @param string $args
+     * @return string
+     */
+    private function cmd(string $args): string
+    {
+        return 'sudo ' . escapeshellcmd($this->binPath) . ' ' . $args;
+    }
+
+    /**
      * Resolves Tailscale login status from JSON output
      *
      * @return string
      */
     public function getLoginStatus(): string
     {
-        $cmd = 'sudo ' . escapeshellcmd($this->binPath) . ' status --json';
+        $cmd = $this->cmd('status --json');
         $response = shell_exec($cmd);
 
         $data = json_decode((string) $response, true);
+        $this->backendState = $data['BackendState'] ?? null;
 
-        if (($data['BackendState'] ?? null) === 'Running' && !empty($data['Self'])) {
+        if ($this->backendState === 'Running' && !empty($data['Self'])) {
             return !empty($data['Self']['ExitNodeOption']) ? 'logged_in_exit_node' : 'logged_in';
         }
         return 'needs_login';
@@ -328,7 +356,7 @@ class Tailscale implements PluginInterface
      */
     public function getTailscaleValue(string $key)
     {
-        $cmd = 'sudo ' . escapeshellcmd($this->binPath) . ' status --json';
+        $cmd = $this->cmd('status --json');
         $response = shell_exec($cmd);
         if (!$response) {
             return null;
@@ -390,12 +418,10 @@ class Tailscale implements PluginInterface
         if ($state === 'needs_login') {
             $loginUrl = $this->waitForAuthURL();
             if ($loginUrl) {
-                ob_start();
-                include 'templates/dialogs/auth.php';
-                $content = ob_get_clean();
+                $content = $this->renderDialog('auth');
                 $this->btnNext = true;
             } else {
-                if ($this->serviceStatus == 'down') {
+                if ($this->getServiceStatus() === 'down') {
                     $btnLabel = _("Start Tailscale");
                     $this->btnService = true;
                 } else {
@@ -404,80 +430,55 @@ class Tailscale implements PluginInterface
                 }
                 $content = sprintf(_("Unable to retrieve Tailscale login. Choose <strong>%s</strong> to continue."), $btnLabel);
             }
-        } elseif ($state === 'logged_in' && !$this->createNode && !$this->existingNode && !$this->usingNode && !$this->pendingSubnet) {
+        } elseif ($state === 'logged_in') {
             $address = $this->getIPv4();
             if ($this->validIPv4($address)) {
-                ob_start();
-                include 'templates/dialogs/config.php';
-                $content = ob_get_clean();
-                $this->btnNextSave = true;
-                $this->btnLogout = true;
-                $this->btnService = true;
-            }
-        } elseif ($state === 'logged_in' && $this->createNode && !$this->pendingNode) {
-            $address = $this->getIPv4();
-            if ($this->validIPv4($address)) {
-                ob_start();
-                include 'templates/dialogs/exit.php';
-                $content = ob_get_clean();
-                $this->btnBack = true;
-                $this->btnNextSave = true;
-                $this->btnLogout = true;
-                $this->btnService = true;
-            }
-        } elseif ($state === 'logged_in' && $this->pendingSubnet) {
-            $address = $this->getIPv4();
-            if ($this->validIPv4($address)) {
-                ob_start();
-                include 'templates/dialogs/subnet.php';
-                $content = ob_get_clean();
-                $this->btnNextSave = true;
-                $this->btnLogout = true;
-                $this->btnService = true;
-            }
-        } elseif ($state === 'logged_in' && $this->usingNode) {
-            $address = $this->getIPv4();
-            if ($this->validIPv4($address)) {
-                $magicHostname = $this->getDnsHostname();
-                ob_start();
-                include 'templates/dialogs/using.php';
-                $content = ob_get_clean();
-                $this->btnStopUsing = true;
-            }
-        } elseif ($state === 'logged_in' && $this->existingNode) {
-            $address = $this->getIPv4();
-            if ($this->validIPv4($address)) {
-                $nodeOptions = $this->getExitNodeOptions();
-                $suggested = $this->getSuggestedExitNode();
-                $subnet = $this->getInterfaceSubnet($_SESSION['ap_interface']);
-                ob_start();
-                include 'templates/dialogs/select.php';
-                $content = ob_get_clean();
-                if (!empty($nodeOptions)) {
+                if ($this->createNode && !$this->pendingNode) {
+                    $content = $this->renderDialog('exit');
+                    $this->btnBack = true;
                     $this->btnNextSave = true;
+                    $this->btnLogout = true;
+                    $this->btnService = true;
+                } elseif ($this->pendingSubnet) {
+                    $content = $this->renderDialog('subnet');
+                    $this->btnNextSave = true;
+                    $this->btnLogout = true;
+                    $this->btnService = true;
+                } elseif ($this->usingNode) {
+                    $magicHostname = $this->getDnsHostname();
+                    $content = $this->renderDialog('using', compact('magicHostname'));
+                    $this->btnStopUsing = true;
+                } elseif ($this->existingNode) {
+                    $nodeOptions = $this->getExitNodeOptions();
+                    $suggested = $this->getSuggestedExitNode();
+                    $subnet = $this->getInterfaceSubnet($_SESSION['ap_interface']);
+                    $content = $this->renderDialog('select', compact('nodeOptions', 'suggested', 'subnet'));
+                    if (!empty($nodeOptions)) {
+                        $this->btnNextSave = true;
+                    }
+                    $this->btnBack = true;
+                    $this->btnLogout = true;
+                    $this->btnService = true;
+                } elseif ($this->pendingNode) {
+                    $content = $this->renderDialog('approve');
+                    $this->btnNext = true;
+                    $this->btnLogout = true;
+                    $this->btnService = true;
+                    $this->persistData();
+                } else {
+                    $content = $this->renderDialog('config', compact('address'));
+                    $this->btnNextSave = true;
+                    $this->btnLogout = true;
+                    $this->btnService = true;
                 }
-                $this->btnBack = true;
-                $this->btnLogout = true;
-                $this->btnService = true;
             }
-        } elseif ($state === 'logged_in' && $this->pendingNode) {
-            ob_start();
-            include 'templates/dialogs/approve.php';
-            $content = ob_get_clean();
-            $this->btnNext = true;
-            $this->btnLogout = true;
-            $this->btnService = true;
-            $this->pendingNode = true;
-            $this->persistData();
         } elseif ($state === 'logged_in_exit_node') {
             if ($this->createNode) {
                 $status->addMessage('Device approved and activated as a Tailscale exit node', 'success');
                 $this->createNode = false;
             }
             $address = $this->getIPv4();
-            ob_start();
-            include 'templates/dialogs/active.php';
-            $content = ob_get_clean();
+            $content = $this->renderDialog('active', compact('address'));
             $this->btnLogout = true;
             $this->btnService = true;
             $this->btnRevokeNode = true;
@@ -502,7 +503,7 @@ class Tailscale implements PluginInterface
      */
     public function getIPv4(): string
     {
-        $cmd = 'sudo ' . escapeshellcmd($this->binPath) . ' ip --4';
+        $cmd = $this->cmd('ip --4');
         $response = shell_exec($cmd);
         return trim($response);
     }
@@ -525,7 +526,7 @@ class Tailscale implements PluginInterface
      */
     public function getExitNodes(): array
     {
-        $output = shell_exec('sudo ' . escapeshellcmd($this->binPath) . ' exit-node list');
+        $output = shell_exec($this->cmd('exit-node list'));
         $lines = array_filter(explode("\n", (string) $output));
 
         $nodes = [];
@@ -588,7 +589,7 @@ class Tailscale implements PluginInterface
      */
     public function getSuggestedExitNode(): ?string
     {
-        $output = shell_exec('sudo ' . escapeshellcmd($this->binPath) . ' exit-node suggest');
+        $output = shell_exec($this->cmd('exit-node suggest'));
         if (preg_match('/Suggested exit node:\s+([\w\.-]+)/', (string) $output, $matches)) {
             return rtrim($matches[1], '.'); // strip trailing dot in hostname
         }
@@ -602,7 +603,7 @@ class Tailscale implements PluginInterface
      */
     public function advertiseExitNode(): bool
     {
-        $cmd = 'sudo ' . escapeshellcmd($this->binPath) . ' set --advertise-exit-node';
+        $cmd = $this->cmd('set --advertise-exit-node');
         exec($cmd, $output, $exitCode);
 
         if ($exitCode !== 0) {
@@ -624,7 +625,7 @@ class Tailscale implements PluginInterface
      */
     public function revokeExitNode(): bool
     {
-        $cmd = 'sudo ' . escapeshellcmd($this->binPath) . ' set --advertise-exit-node=false';
+        $cmd = $this->cmd('set --advertise-exit-node=false');
         exec($cmd, $output, $exitCode);
 
         return $exitCode === 0;
@@ -650,7 +651,7 @@ class Tailscale implements PluginInterface
         bool $forceReauth = false
         ): ?string
     {
-        $cmd = 'sudo ' . escapeshellcmd($this->binPath) . ' set';
+        $cmd = $this->cmd('set');
 
         if ($ipv4address === null) {
             $cmd .= ' --exit-node='; // clear the exit node, leave other preferences alone
@@ -664,7 +665,7 @@ class Tailscale implements PluginInterface
         exec($cmd, $output, $exitCode);
 
         if ($forceReauth) {
-            exec('sudo ' . escapeshellcmd($this->binPath) . ' up --force-reauth', $output, $exitCode);
+            exec($this->cmd('up --force-reauth'), $output, $exitCode);
         }
         return $exitCode === 0 && $ipv4address !== null ? $this->getDnsHostname() : null;
     }
@@ -677,7 +678,7 @@ class Tailscale implements PluginInterface
      */
     public function getDnsHostname(): ?string
     {
-        $cmd = 'sudo ' .escapeshellcmd($this->binPath). ' dns status';
+        $cmd = $this->cmd('dns status');
         exec($cmd, $output, $exitCode);
 
         if ($exitCode !== 0) {
@@ -752,7 +753,7 @@ class Tailscale implements PluginInterface
      */
     public function tailscaleLogout()
     {
-        $cmd = 'sudo ' .escapeshellcmd($this->binPath). ' logout';
+        $cmd = $this->cmd('logout');
         exec($cmd, $output, $exitCode);
 
         $this->createNode = false;
@@ -770,7 +771,7 @@ class Tailscale implements PluginInterface
      */
     public function getTailscaleStatusRaw(): string
     {
-        $cmd = 'sudo ' . escapeshellcmd($this->binPath) . ' status';
+        $cmd = $this->cmd('status');
         exec($cmd, $response, $exitCode);
 
         if ($exitCode === 0) {
@@ -781,18 +782,22 @@ class Tailscale implements PluginInterface
     }
 
     /**
-     * Returns a hypothetical service status
+     * Returns the service status derived from the tailscale backend state
      * @return string $status
      */
-    public function getServiceStatus()
+    public function getServiceStatus(): string
     {
-        return $this->serviceStatus;
+        return match ($this->backendState) {
+            'Stopped' => 'down',
+            'Starting', 'Running', 'NeedsLogin', 'NeedsMachineAuth' => 'up',
+            default => $this->serviceStatus, // status unavailable: keep the last known value
+        };
     }
 
     // Setter for service status
     public function setServiceStatus($status)
     {
-        $cmd = 'sudo ' .escapeshellcmd($this->binPath) .' '. escapeshellarg($status) .' > /dev/null 2>&1 &';
+        $cmd = $this->cmd(escapeshellarg($status)) . ' > /dev/null 2>&1 &';
         exec($cmd, $output, $exitCode);
         sleep(2);
 
