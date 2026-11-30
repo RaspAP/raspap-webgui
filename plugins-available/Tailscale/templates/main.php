@@ -12,9 +12,6 @@
     <?php if ($__template_data['btnNextSave']) : ?>
       <button type="submit" class="btn btn-outline-primary" name="nextSave"><?php echo _("Next") ?> <i class="fa-solid fa-chevron-right"></i></a></button>
     <?php endif; ?>
-    <?php if ($__template_data['btnSave']) : ?>
-      <input type="submit" class="btn btn-outline-primary" name="saveSettings" value="<?php echo _("Save settings"); ?>" />
-    <?php endif; ?>
     <?php if ($__template_data['btnRevokeNode']) : ?>
       <input type="submit" class="btn btn-warning" name="revokeNode" value="<?php echo _("Revoke Exit Node"); ?>" />
     <?php endif; ?>
