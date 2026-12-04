@@ -1,6 +1,7 @@
 <?php
 
 use RaspAP\Networking\Hotspot\HostapdManager;
+use RaspAP\Networking\Hotspot\HotspotSchedule;
 use RaspAP\Networking\Hotspot\HotspotService;
 use RaspAP\Networking\Hotspot\WiFiManager;
 use RaspAP\Networking\Hotspot\DhcpcdManager;
@@ -92,6 +93,7 @@ function DisplayHostAPDConfig()
                 $reg_domain,
                 $status
             );
+            (new HotspotSchedule())->save($_POST, $status);
 
             // reload hostapi.ini
             $arrHostapdConf = $hotspot->getHostapdIni();
@@ -168,6 +170,8 @@ function DisplayHostAPDConfig()
     $arrConfig['disassoc_low_ack_bool'] = isset($arrConfig['disassoc_low_ack']) ? 1 : 0;
     $hostapdstatus = $system->hostapdStatus();
     $serviceStatus = $hostapdstatus[0] == 0 ? "down" : "up";
+    $schedule = HotspotSchedule::fromIni($arrHostapdConf);
+    $scheduleDays = HotspotSchedule::getDays();
 
     echo renderTemplate(
         "hostapd", compact(
@@ -187,7 +191,9 @@ function DisplayHostAPDConfig()
             "operatingSystem",
             "countryCodes",
             "logOutput",
-            "logLevels"
+            "logLevels",
+            "schedule",
+            "scheduleDays"
         )
     );
 }

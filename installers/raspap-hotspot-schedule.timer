@@ -1,0 +1,14 @@
+# Author: RaspAP
+
+[Unit]
+Description=Turn the RaspAP hotspot off and on at the times of the schedule
+
+[Timer]
+# raspap-hotspot-schedule.sh adds the off and on times (OnCalendar=) in
+# raspap-hotspot-schedule.timer.d. At boot, the schedule turns off a hotspot
+# that the RaspAP daemon started during an off period.
+OnBootSec=1min
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target
