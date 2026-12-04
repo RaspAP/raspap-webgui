@@ -88,8 +88,12 @@ class HTTPAuth
      */
     private function isLoginRoute(): bool
     {
-        $path = parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH) ?: '';
-        return rtrim($path, '/') === '/login';
+        if (($_SERVER['PATH_INFO'] ?? '') !== '/login') {
+            return false;
+        }
+        $script = realpath($_SERVER['SCRIPT_FILENAME'] ?? '');
+        return $script !== false
+            && $script === realpath(__DIR__ . '/../../../index.php');
     }
 
     /*        
