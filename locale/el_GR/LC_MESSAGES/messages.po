@@ -19,15 +19,15 @@ msgstr ""
 
 #: ../includes/login.php:71
 msgid "The new password must have at least 8 characters"
-msgstr ""
+msgstr "Ο νέος κωδικός πρόσβασης πρέπει να έχει τουλάχιστον 8 χαρακτήρες"
 
 #: ../includes/login.php:74
 msgid "New passwords do not match"
-msgstr ""
+msgstr "Οι νέοι κωδικοί πρόσβασης δεν ταιριάζουν"
 
 #: ../includes/login.php:82
 msgid "Failed to save the new password"
-msgstr ""
+msgstr "Αποτυχία αποθήκευσης του νέου κωδικού πρόσβασης"
 
 #: ../includes/dashboard.php:74
 #, php-format
@@ -235,8 +235,8 @@ msgstr ""
 #, php-format
 msgid "Too many failed logins. Try again in %d minute."
 msgid_plural "Too many failed logins. Try again in %d minutes."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Πάρα πολλές αποτυχημένες συνδέσεις. Δοκιμάστε ξανά σε %d λεπτό."
+msgstr[1] "Πάρα πολλές αποτυχημένες συνδέσεις. Δοκιμάστε ξανά σε %d λεπτά."
 
 #: ../includes/functions.php:1242 ../templates/provider.php:36
 #: ../templates/restapi.php:46 ../templates/wifi_stations/network.php:48
@@ -406,15 +406,15 @@ msgstr "Παρακαλώ επιλέξτε νέο κωδικό πρόσβασης
 
 #: ../templates/login.php:28 ../templates/admin.php:66
 msgid "New password"
-msgstr ""
+msgstr "Νέος κωδικός πρόσβασης"
 
 #: ../templates/login.php:34 ../templates/admin.php:78
 msgid "Repeat new password"
-msgstr ""
+msgstr "Επανάληψη νέου κωδικού πρόσβασης"
 
 #: ../templates/login.php:41
 msgid "Save password"
-msgstr ""
+msgstr "Αποθήκευση κωδικού πρόσβασης"
 
 #: ../templates/login.php:62
 msgid "Forgot password"
@@ -892,7 +892,7 @@ msgstr ""
 
 #: ../templates/admin.php:7
 msgid "Authentication"
-msgstr ""
+msgstr "Έλεγχος ταυτότητας"
 
 #: ../templates/admin.php:21 ../templates/admin/avatar.php:11
 msgid "Avatar"
@@ -900,23 +900,23 @@ msgstr "Avatar"
 
 #: ../templates/admin.php:47
 msgid "Update admin password"
-msgstr ""
+msgstr "Ενημέρωση κωδικού πρόσβασης διαχειριστή"
 
 #: ../templates/admin.php:54
 msgid "Old password"
-msgstr ""
+msgstr "Παλιός κωδικός πρόσβασης"
 
 #: ../templates/admin.php:59
 msgid "Please enter your old password."
-msgstr ""
+msgstr "Εισαγάγετε τον παλιό κωδικό πρόσβασής σας."
 
 #: ../templates/admin.php:71
 msgid "Please enter a new password."
-msgstr ""
+msgstr "Εισαγάγετε νέο κωδικό πρόσβασης."
 
 #: ../templates/admin.php:83
 msgid "Please re-enter your new password."
-msgstr ""
+msgstr "Εισαγάγετε ξανά τον νέο κωδικό πρόσβασής σας."
 
 #: ../templates/admin.php:90 ../templates/admin.php:119
 #: ../templates/about.php:58 ../templates/wireguard.php:82
@@ -935,15 +935,15 @@ msgstr ""
 
 #: ../templates/admin.php:103
 msgid "Logout and enable limited user mode"
-msgstr ""
+msgstr "Αποσύνδεση και ενεργοποίηση λειτουργίας περιορισμένου χρήστη"
 
 #: ../templates/admin.php:114
 msgid "This action will save the limited user's credentials and logout the current admin user. Save and enable limited privilege mode?"
-msgstr ""
+msgstr "Αυτή η ενέργεια θα αποθηκεύσει τα διαπιστευτήρια του περιορισμένου χρήστη και θα αποσυνδέσει τον τρέχοντα διαχειριστή. Αποθήκευση και ενεργοποίηση λειτουργίας περιορισμένων δικαιωμάτων;"
 
 #: ../templates/admin.php:120
 msgid "Save and logout"
-msgstr ""
+msgstr "Αποθήκευση και αποσύνδεση"
 
 #: ../templates/wg/configs.php:6
 msgid "Currently available WireGuard file configurations are displayed below."
@@ -3592,6 +3592,30 @@ msgstr "Για να συνδεθείτε με το τηλέφωνο ή το tabl
 #: ../app/lib/signprint.php:53
 msgid "For other devices, use the login credentials below."
 msgstr "Για άλλες συσκευές, χρησιμοποιήστε τα παρακάτω στοιχεία σύνδεσης."
+
+#: ../includes/login.php:45
+msgid "Login failed"
+msgstr "Η σύνδεση απέτυχε"
+
+#: ../includes/admin.php:27
+msgid "Old password does not match"
+msgstr "Ο παλιός κωδικός πρόσβασης δεν ταιριάζει"
+
+#: ../includes/admin.php:35
+msgid "Username must not be empty"
+msgstr "Το όνομα χρήστη δεν μπορεί να είναι κενό"
+
+#: ../includes/admin.php:55
+msgid "Admin login failed. Please try again."
+msgstr "Η σύνδεση διαχειριστή απέτυχε. Δοκιμάστε ξανά."
+
+#: ../includes/admin.php:67
+msgid "Limited privilege user mode enabled"
+msgstr "Η λειτουργία χρήστη με περιορισμένα δικαιώματα ενεργοποιήθηκε"
+
+#: ../includes/admin.php:69
+msgid "Failed to enable limited privilege user mode"
+msgstr "Αποτυχία ενεργοποίησης της λειτουργίας χρήστη με περιορισμένα δικαιώματα"
 
 #: ../app/lib/signprint.php:63
 msgid "Network"

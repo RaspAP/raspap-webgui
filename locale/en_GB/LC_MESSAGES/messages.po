@@ -19,15 +19,15 @@ msgstr ""
 
 #: ../includes/login.php:71
 msgid "The new password must have at least 8 characters"
-msgstr ""
+msgstr "The new password must have at least 8 characters"
 
 #: ../includes/login.php:74
 msgid "New passwords do not match"
-msgstr ""
+msgstr "New passwords do not match"
 
 #: ../includes/login.php:82
 msgid "Failed to save the new password"
-msgstr ""
+msgstr "Failed to save the new password"
 
 #: ../includes/dashboard.php:74
 #, php-format
@@ -235,8 +235,8 @@ msgstr "Changing alert close timeout to %s ms"
 #, php-format
 msgid "Too many failed logins. Try again in %d minute."
 msgid_plural "Too many failed logins. Try again in %d minutes."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Too many failed logins. Try again in %d minute."
+msgstr[1] "Too many failed logins. Try again in %d minutes."
 
 #: ../includes/functions.php:1242 ../templates/provider.php:36
 #: ../templates/restapi.php:46 ../templates/wifi_stations/network.php:48
@@ -414,7 +414,7 @@ msgstr "Repeat new password"
 
 #: ../templates/login.php:41
 msgid "Save password"
-msgstr ""
+msgstr "Save password"
 
 #: ../templates/login.php:62
 msgid "Forgot password"
@@ -3592,6 +3592,30 @@ msgstr "To connect with your phone or tablet, scan the QR code above with your c
 #: ../app/lib/signprint.php:53
 msgid "For other devices, use the login credentials below."
 msgstr "For other devices, use the login credentials below."
+
+#: ../includes/login.php:45
+msgid "Login failed"
+msgstr "Login failed"
+
+#: ../includes/admin.php:27
+msgid "Old password does not match"
+msgstr "Old password does not match"
+
+#: ../includes/admin.php:35
+msgid "Username must not be empty"
+msgstr "Username must not be empty"
+
+#: ../includes/admin.php:55
+msgid "Admin login failed. Please try again."
+msgstr "Admin login failed. Please try again."
+
+#: ../includes/admin.php:67
+msgid "Limited privilege user mode enabled"
+msgstr "Limited privilege user mode enabled"
+
+#: ../includes/admin.php:69
+msgid "Failed to enable limited privilege user mode"
+msgstr "Failed to enable limited privilege user mode"
 
 #: ../app/lib/signprint.php:63
 msgid "Network"

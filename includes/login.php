@@ -42,7 +42,7 @@ function DisplayLogin()
                 die();
             } else {
                 $limiter->failure($client);
-                $status = "Login failed";
+                $status = _("Login failed");
             }
         }
     }

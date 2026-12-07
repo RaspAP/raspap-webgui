@@ -19,15 +19,15 @@ msgstr ""
 
 #: ../includes/login.php:71
 msgid "The new password must have at least 8 characters"
-msgstr ""
+msgstr "새 비밀번호는 8자 이상이어야 합니다"
 
 #: ../includes/login.php:74
 msgid "New passwords do not match"
-msgstr ""
+msgstr "새 비밀번호가 일치하지 않습니다"
 
 #: ../includes/login.php:82
 msgid "Failed to save the new password"
-msgstr ""
+msgstr "새 비밀번호를 저장하지 못했습니다"
 
 #: ../includes/dashboard.php:74
 #, php-format
@@ -234,7 +234,7 @@ msgstr "알림 닫기 시간 초과를 %s ms로 변경"
 #, php-format
 msgid "Too many failed logins. Try again in %d minute."
 msgid_plural "Too many failed logins. Try again in %d minutes."
-msgstr[0] ""
+msgstr[0] "로그인 실패 횟수가 너무 많습니다. %d분 후에 다시 시도하세요."
 
 #: ../includes/functions.php:1242 ../templates/provider.php:36
 #: ../templates/restapi.php:46 ../templates/wifi_stations/network.php:48
@@ -412,7 +412,7 @@ msgstr "새 비밀번호 반복하기"
 
 #: ../templates/login.php:41
 msgid "Save password"
-msgstr ""
+msgstr "비밀번호 저장"
 
 #: ../templates/login.php:62
 msgid "Forgot password"
@@ -3589,6 +3589,30 @@ msgstr "휴대폰이나 태블릿으로 연결하려면 카메라 앱으로 위�
 #: ../app/lib/signprint.php:53
 msgid "For other devices, use the login credentials below."
 msgstr "다른 디바이스의 경우 아래의 로그인 자격 증명을 사용하세요."
+
+#: ../includes/login.php:45
+msgid "Login failed"
+msgstr "로그인 실패"
+
+#: ../includes/admin.php:27
+msgid "Old password does not match"
+msgstr "이전 비밀번호가 일치하지 않습니다"
+
+#: ../includes/admin.php:35
+msgid "Username must not be empty"
+msgstr "사용자 이름은 비워 둘 수 없습니다"
+
+#: ../includes/admin.php:55
+msgid "Admin login failed. Please try again."
+msgstr "관리자 로그인에 실패했습니다. 다시 시도하세요."
+
+#: ../includes/admin.php:67
+msgid "Limited privilege user mode enabled"
+msgstr "제한된 권한 사용자 모드가 활성화되었습니다"
+
+#: ../includes/admin.php:69
+msgid "Failed to enable limited privilege user mode"
+msgstr "제한된 권한 사용자 모드를 활성화하지 못했습니다"
 
 #: ../app/lib/signprint.php:63
 msgid "Network"

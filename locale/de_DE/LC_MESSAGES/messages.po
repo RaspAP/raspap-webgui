@@ -19,15 +19,15 @@ msgstr ""
 
 #: ../includes/login.php:71
 msgid "The new password must have at least 8 characters"
-msgstr ""
+msgstr "Das neue Passwort muss mindestens 8 Zeichen lang sein"
 
 #: ../includes/login.php:74
 msgid "New passwords do not match"
-msgstr ""
+msgstr "Die neuen Passwörter stimmen nicht überein"
 
 #: ../includes/login.php:82
 msgid "Failed to save the new password"
-msgstr ""
+msgstr "Das neue Passwort konnte nicht gespeichert werden"
 
 #: ../includes/dashboard.php:74
 #, php-format
@@ -235,8 +235,8 @@ msgstr "Ändern der Zeitüberschreitung beim Schließen eines Alarms in %s ms"
 #, php-format
 msgid "Too many failed logins. Try again in %d minute."
 msgid_plural "Too many failed logins. Try again in %d minutes."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Zu viele fehlgeschlagene Anmeldungen. Versuchen Sie es in %d Minute erneut."
+msgstr[1] "Zu viele fehlgeschlagene Anmeldungen. Versuchen Sie es in %d Minuten erneut."
 
 #: ../includes/functions.php:1242 ../templates/provider.php:36
 #: ../templates/restapi.php:46 ../templates/wifi_stations/network.php:48
@@ -414,7 +414,7 @@ msgstr "Wiederholung des neuen Passworts"
 
 #: ../templates/login.php:41
 msgid "Save password"
-msgstr ""
+msgstr "Passwort speichern"
 
 #: ../templates/login.php:62
 msgid "Forgot password"
@@ -3592,6 +3592,30 @@ msgstr "Um eine Verbindung mit Ihrem Telefon oder Tablet herzustellen, scannen S
 #: ../app/lib/signprint.php:53
 msgid "For other devices, use the login credentials below."
 msgstr "Für andere Geräte verwenden Sie die unten stehenden Anmeldedaten."
+
+#: ../includes/login.php:45
+msgid "Login failed"
+msgstr "Anmeldung fehlgeschlagen"
+
+#: ../includes/admin.php:27
+msgid "Old password does not match"
+msgstr "Das alte Passwort stimmt nicht überein"
+
+#: ../includes/admin.php:35
+msgid "Username must not be empty"
+msgstr "Der Benutzername darf nicht leer sein"
+
+#: ../includes/admin.php:55
+msgid "Admin login failed. Please try again."
+msgstr "Anmeldung als Administrator fehlgeschlagen. Bitte versuchen Sie es erneut."
+
+#: ../includes/admin.php:67
+msgid "Limited privilege user mode enabled"
+msgstr "Benutzermodus mit eingeschränkten Rechten aktiviert"
+
+#: ../includes/admin.php:69
+msgid "Failed to enable limited privilege user mode"
+msgstr "Benutzermodus mit eingeschränkten Rechten konnte nicht aktiviert werden"
 
 #: ../app/lib/signprint.php:63
 msgid "Network"

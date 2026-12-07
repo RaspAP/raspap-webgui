@@ -19,15 +19,15 @@ msgstr ""
 
 #: ../includes/login.php:71
 msgid "The new password must have at least 8 characters"
-msgstr ""
+msgstr "Nové heslo musí mít alespoň 8 znaků"
 
 #: ../includes/login.php:74
 msgid "New passwords do not match"
-msgstr ""
+msgstr "Nová hesla se neshodují"
 
 #: ../includes/login.php:82
 msgid "Failed to save the new password"
-msgstr ""
+msgstr "Nové heslo se nepodařilo uložit"
 
 #: ../includes/dashboard.php:74
 #, php-format
@@ -237,10 +237,10 @@ msgstr "Změna časového limitu pro uzavření upozornění na %s ms"
 #, php-format
 msgid "Too many failed logins. Try again in %d minute."
 msgid_plural "Too many failed logins. Try again in %d minutes."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "Příliš mnoho neúspěšných přihlášení. Zkuste to znovu za %d minutu."
+msgstr[1] "Příliš mnoho neúspěšných přihlášení. Zkuste to znovu za %d minuty."
+msgstr[2] "Příliš mnoho neúspěšných přihlášení. Zkuste to znovu za %d minut."
+msgstr[3] "Příliš mnoho neúspěšných přihlášení. Zkuste to znovu za %d minut."
 
 #: ../includes/functions.php:1242 ../templates/provider.php:36
 #: ../templates/restapi.php:46 ../templates/wifi_stations/network.php:48
@@ -418,7 +418,7 @@ msgstr "Opakování nového hesla"
 
 #: ../templates/login.php:41
 msgid "Save password"
-msgstr ""
+msgstr "Uložit heslo"
 
 #: ../templates/login.php:62
 msgid "Forgot password"
@@ -3598,6 +3598,30 @@ msgstr "Chcete-li se připojit pomocí telefonu nebo tabletu, naskenujte výše 
 #: ../app/lib/signprint.php:53
 msgid "For other devices, use the login credentials below."
 msgstr "Pro ostatní zařízení použijte níže uvedené přihlašovací údaje."
+
+#: ../includes/login.php:45
+msgid "Login failed"
+msgstr "Přihlášení se nezdařilo"
+
+#: ../includes/admin.php:27
+msgid "Old password does not match"
+msgstr "Staré heslo se neshoduje"
+
+#: ../includes/admin.php:35
+msgid "Username must not be empty"
+msgstr "Uživatelské jméno nesmí být prázdné"
+
+#: ../includes/admin.php:55
+msgid "Admin login failed. Please try again."
+msgstr "Přihlášení správce se nezdařilo. Zkuste to znovu."
+
+#: ../includes/admin.php:67
+msgid "Limited privilege user mode enabled"
+msgstr "Režim uživatele s omezenými oprávněními povolen"
+
+#: ../includes/admin.php:69
+msgid "Failed to enable limited privilege user mode"
+msgstr "Režim uživatele s omezenými oprávněními se nepodařilo povolit"
 
 #: ../app/lib/signprint.php:63
 msgid "Network"
