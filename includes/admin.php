@@ -19,12 +19,12 @@ function DisplayAuthConfig($username)
         $password = $config['admin_pass'];
         if (password_verify($_POST['oldpass'], $password)) {
             if ($_POST['newpass'] !== $_POST['newpassagain']) {
-                $status->addMessage('New passwords do not match', 'danger');
+                $status->addMessage(_('New passwords do not match'), 'danger');
             } else {
                 updateAdminCredentials(null, $_POST['newpass'], null, $config, $status);
             }
         } else {
-            $status->addMessage('Old password does not match', 'danger');
+            $status->addMessage(_('Old password does not match'), 'danger');
         }
     } elseif (isset($_POST['adminlogout'])) {
         $auth->logout();
@@ -32,7 +32,7 @@ function DisplayAuthConfig($username)
         $new_username=trim($_POST['username']);
         $nonprivEnabled = ($_POST['nonprivEnabled']);
         if ($new_username == '') {
-            $status->addMessage('Username must not be empty', 'danger');
+            $status->addMessage(_('Username must not be empty'), 'danger');
         } else {
             updateAdminCredentials($new_username, null, $nonprivEnabled, $config, $status);
         }
@@ -52,7 +52,7 @@ function DisplayAuthConfig($username)
             $_SESSION['user_id'] = $user;
         } else {
             $limiter->failure($client);
-            $status->addMessage('Admin login failed. Please try again.', 'danger');
+            $status->addMessage(_('Admin login failed. Please try again.'), 'danger');
         }
     } elseif (isset($_POST['authlogout'])) {
         $user = trim($_POST['modal_limited_user']);
@@ -64,9 +64,9 @@ function DisplayAuthConfig($username)
             $return = setConfigurationOption($key, 'true');
             $_SESSION['user_id'] = $user;
             if ($return === true) {
-                $status->addMessage('Limited privilege user mode enabled', 'success');
+                $status->addMessage(_('Limited privilege user mode enabled'), 'success');
             } else {
-                $status->addMessage('Failed to enable limited privilege user mode', 'danger');
+                $status->addMessage(_('Failed to enable limited privilege user mode'), 'danger');
             }
         }
     } elseif (isset($_POST['resetAvatar'])) {

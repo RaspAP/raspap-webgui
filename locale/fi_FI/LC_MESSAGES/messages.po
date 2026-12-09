@@ -19,15 +19,15 @@ msgstr ""
 
 #: ../includes/login.php:71
 msgid "The new password must have at least 8 characters"
-msgstr ""
+msgstr "Uudessa salasanassa on oltava vähintään 8 merkkiä"
 
 #: ../includes/login.php:74
 msgid "New passwords do not match"
-msgstr ""
+msgstr "Uudet salasanat eivät täsmää"
 
 #: ../includes/login.php:82
 msgid "Failed to save the new password"
-msgstr ""
+msgstr "Uuden salasanan tallentaminen epäonnistui"
 
 #: ../includes/dashboard.php:74
 #, php-format
@@ -235,8 +235,8 @@ msgstr ""
 #, php-format
 msgid "Too many failed logins. Try again in %d minute."
 msgid_plural "Too many failed logins. Try again in %d minutes."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Liian monta epäonnistunutta kirjautumista. Yritä uudelleen %d minuutin kuluttua."
+msgstr[1] "Liian monta epäonnistunutta kirjautumista. Yritä uudelleen %d minuutin kuluttua."
 
 #: ../includes/functions.php:1242 ../templates/provider.php:36
 #: ../templates/restapi.php:46 ../templates/wifi_stations/network.php:48
@@ -406,15 +406,15 @@ msgstr "Valitse uusi salasana jatkaaksesi."
 
 #: ../templates/login.php:28 ../templates/admin.php:66
 msgid "New password"
-msgstr ""
+msgstr "Uusi salasana"
 
 #: ../templates/login.php:34 ../templates/admin.php:78
 msgid "Repeat new password"
-msgstr ""
+msgstr "Toista uusi salasana"
 
 #: ../templates/login.php:41
 msgid "Save password"
-msgstr ""
+msgstr "Tallenna salasana"
 
 #: ../templates/login.php:62
 msgid "Forgot password"
@@ -892,7 +892,7 @@ msgstr ""
 
 #: ../templates/admin.php:7
 msgid "Authentication"
-msgstr ""
+msgstr "Todennus"
 
 #: ../templates/admin.php:21 ../templates/admin/avatar.php:11
 msgid "Avatar"
@@ -900,23 +900,23 @@ msgstr "Avatar"
 
 #: ../templates/admin.php:47
 msgid "Update admin password"
-msgstr ""
+msgstr "Päivitä järjestelmänvalvojan salasana"
 
 #: ../templates/admin.php:54
 msgid "Old password"
-msgstr ""
+msgstr "Vanha salasana"
 
 #: ../templates/admin.php:59
 msgid "Please enter your old password."
-msgstr ""
+msgstr "Anna vanha salasanasi."
 
 #: ../templates/admin.php:71
 msgid "Please enter a new password."
-msgstr ""
+msgstr "Anna uusi salasana."
 
 #: ../templates/admin.php:83
 msgid "Please re-enter your new password."
-msgstr ""
+msgstr "Anna uusi salasanasi uudelleen."
 
 #: ../templates/admin.php:90 ../templates/admin.php:119
 #: ../templates/about.php:58 ../templates/wireguard.php:82
@@ -935,15 +935,15 @@ msgstr ""
 
 #: ../templates/admin.php:103
 msgid "Logout and enable limited user mode"
-msgstr ""
+msgstr "Kirjaudu ulos ja ota rajoitettu käyttäjätila käyttöön"
 
 #: ../templates/admin.php:114
 msgid "This action will save the limited user's credentials and logout the current admin user. Save and enable limited privilege mode?"
-msgstr ""
+msgstr "Tämä toiminto tallentaa rajoitetun käyttäjän tunnistetiedot ja kirjaa nykyisen järjestelmänvalvojan ulos. Tallennetaanko ja otetaanko rajoitettujen oikeuksien tila käyttöön?"
 
 #: ../templates/admin.php:120
 msgid "Save and logout"
-msgstr ""
+msgstr "Tallenna ja kirjaudu ulos"
 
 #: ../templates/wg/configs.php:6
 msgid "Currently available WireGuard file configurations are displayed below."
@@ -3592,6 +3592,30 @@ msgstr "Voit muodostaa yhteyden puhelimellasi tai tablet-laitteellasi skannaamal
 #: ../app/lib/signprint.php:53
 msgid "For other devices, use the login credentials below."
 msgstr "Käytä muita laitteita varten alla olevia kirjautumistietoja."
+
+#: ../includes/login.php:45
+msgid "Login failed"
+msgstr "Kirjautuminen epäonnistui"
+
+#: ../includes/admin.php:27
+msgid "Old password does not match"
+msgstr "Vanha salasana ei täsmää"
+
+#: ../includes/admin.php:35
+msgid "Username must not be empty"
+msgstr "Käyttäjätunnus ei voi olla tyhjä"
+
+#: ../includes/admin.php:55
+msgid "Admin login failed. Please try again."
+msgstr "Järjestelmänvalvojan kirjautuminen epäonnistui. Yritä uudelleen."
+
+#: ../includes/admin.php:67
+msgid "Limited privilege user mode enabled"
+msgstr "Rajoitettujen oikeuksien käyttäjätila otettu käyttöön"
+
+#: ../includes/admin.php:69
+msgid "Failed to enable limited privilege user mode"
+msgstr "Rajoitettujen oikeuksien käyttäjätilan käyttöönotto epäonnistui"
 
 #: ../app/lib/signprint.php:63
 msgid "Network"

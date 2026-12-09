@@ -19,15 +19,15 @@ msgstr ""
 
 #: ../includes/login.php:71
 msgid "The new password must have at least 8 characters"
-msgstr ""
+msgstr "Het nieuwe wachtwoord moet minstens 8 tekens bevatten"
 
 #: ../includes/login.php:74
 msgid "New passwords do not match"
-msgstr ""
+msgstr "De nieuwe wachtwoorden komen niet overeen"
 
 #: ../includes/login.php:82
 msgid "Failed to save the new password"
-msgstr ""
+msgstr "Het nieuwe wachtwoord kon niet worden opgeslagen"
 
 #: ../includes/dashboard.php:74
 #, php-format
@@ -414,7 +414,7 @@ msgstr "Herhaal nieuw wachtwoord"
 
 #: ../templates/login.php:41
 msgid "Save password"
-msgstr ""
+msgstr "Wachtwoord opslaan"
 
 #: ../templates/login.php:62
 msgid "Forgot password"
@@ -3592,6 +3592,30 @@ msgstr "Om verbinding te maken met je telefoon of tablet, scan je de QR-code hie
 #: ../app/lib/signprint.php:53
 msgid "For other devices, use the login credentials below."
 msgstr "Gebruik de onderstaande aanmeldingsgegevens voor andere apparaten."
+
+#: ../includes/login.php:45
+msgid "Login failed"
+msgstr "Inloggen mislukt"
+
+#: ../includes/admin.php:27
+msgid "Old password does not match"
+msgstr "Het oude wachtwoord komt niet overeen"
+
+#: ../includes/admin.php:35
+msgid "Username must not be empty"
+msgstr "De gebruikersnaam mag niet leeg zijn"
+
+#: ../includes/admin.php:55
+msgid "Admin login failed. Please try again."
+msgstr "Inloggen als beheerder mislukt. Probeer het opnieuw."
+
+#: ../includes/admin.php:67
+msgid "Limited privilege user mode enabled"
+msgstr "Gebruikersmodus met beperkte rechten ingeschakeld"
+
+#: ../includes/admin.php:69
+msgid "Failed to enable limited privilege user mode"
+msgstr "Gebruikersmodus met beperkte rechten kon niet worden ingeschakeld"
 
 #: ../app/lib/signprint.php:63
 msgid "Network"

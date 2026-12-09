@@ -19,15 +19,15 @@ msgstr ""
 
 #: ../includes/login.php:71
 msgid "The new password must have at least 8 characters"
-msgstr ""
+msgstr "Kata sandi baru harus terdiri dari minimal 8 karakter"
 
 #: ../includes/login.php:74
 msgid "New passwords do not match"
-msgstr ""
+msgstr "Kata sandi baru tidak cocok"
 
 #: ../includes/login.php:82
 msgid "Failed to save the new password"
-msgstr ""
+msgstr "Gagal menyimpan kata sandi baru"
 
 #: ../includes/dashboard.php:74
 #, php-format
@@ -234,7 +234,7 @@ msgstr "Mengubah batas waktu penutupan peringatan menjadi %s ms"
 #, php-format
 msgid "Too many failed logins. Try again in %d minute."
 msgid_plural "Too many failed logins. Try again in %d minutes."
-msgstr[0] ""
+msgstr[0] "Terlalu banyak upaya masuk yang gagal. Coba lagi dalam %d menit."
 
 #: ../includes/functions.php:1242 ../templates/provider.php:36
 #: ../templates/restapi.php:46 ../templates/wifi_stations/network.php:48
@@ -412,7 +412,7 @@ msgstr "Ulangi kata sandi baru"
 
 #: ../templates/login.php:41
 msgid "Save password"
-msgstr ""
+msgstr "Simpan kata sandi"
 
 #: ../templates/login.php:62
 msgid "Forgot password"
@@ -3589,6 +3589,30 @@ msgstr "Untuk terhubung dengan ponsel atau tablet Anda, pindai kode QR di atas d
 #: ../app/lib/signprint.php:53
 msgid "For other devices, use the login credentials below."
 msgstr "Untuk perangkat lain, gunakan kredensial masuk di bawah ini."
+
+#: ../includes/login.php:45
+msgid "Login failed"
+msgstr "Gagal masuk"
+
+#: ../includes/admin.php:27
+msgid "Old password does not match"
+msgstr "Kata sandi lama tidak cocok"
+
+#: ../includes/admin.php:35
+msgid "Username must not be empty"
+msgstr "Nama pengguna tidak boleh kosong"
+
+#: ../includes/admin.php:55
+msgid "Admin login failed. Please try again."
+msgstr "Login administrator gagal. Silakan coba lagi."
+
+#: ../includes/admin.php:67
+msgid "Limited privilege user mode enabled"
+msgstr "Mode pengguna dengan hak akses terbatas diaktifkan"
+
+#: ../includes/admin.php:69
+msgid "Failed to enable limited privilege user mode"
+msgstr "Gagal mengaktifkan mode pengguna dengan hak akses terbatas"
 
 #: ../app/lib/signprint.php:63
 msgid "Network"

@@ -19,15 +19,15 @@ msgstr ""
 
 #: ../includes/login.php:71
 msgid "The new password must have at least 8 characters"
-msgstr ""
+msgstr "Parola nouă trebuie să aibă cel puțin 8 caractere"
 
 #: ../includes/login.php:74
 msgid "New passwords do not match"
-msgstr ""
+msgstr "Parolele noi nu se potrivesc"
 
 #: ../includes/login.php:82
 msgid "Failed to save the new password"
-msgstr ""
+msgstr "Salvarea parolei noi a eșuat"
 
 #: ../includes/dashboard.php:74
 #, php-format
@@ -236,9 +236,9 @@ msgstr ""
 #, php-format
 msgid "Too many failed logins. Try again in %d minute."
 msgid_plural "Too many failed logins. Try again in %d minutes."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Prea multe autentificări eșuate. Încercați din nou peste %d minut."
+msgstr[1] "Prea multe autentificări eșuate. Încercați din nou peste %d minute."
+msgstr[2] "Prea multe autentificări eșuate. Încercați din nou peste %d de minute."
 
 #: ../includes/functions.php:1242 ../templates/provider.php:36
 #: ../templates/restapi.php:46 ../templates/wifi_stations/network.php:48
@@ -408,15 +408,15 @@ msgstr "Vă rugăm să alegeți o parolă nouă pentru a continua."
 
 #: ../templates/login.php:28 ../templates/admin.php:66
 msgid "New password"
-msgstr ""
+msgstr "Parolă nouă"
 
 #: ../templates/login.php:34 ../templates/admin.php:78
 msgid "Repeat new password"
-msgstr ""
+msgstr "Repetați parola nouă"
 
 #: ../templates/login.php:41
 msgid "Save password"
-msgstr ""
+msgstr "Salvați parola"
 
 #: ../templates/login.php:62
 msgid "Forgot password"
@@ -894,7 +894,7 @@ msgstr ""
 
 #: ../templates/admin.php:7
 msgid "Authentication"
-msgstr ""
+msgstr "Autentificare"
 
 #: ../templates/admin.php:21 ../templates/admin/avatar.php:11
 msgid "Avatar"
@@ -902,23 +902,23 @@ msgstr "Avatar"
 
 #: ../templates/admin.php:47
 msgid "Update admin password"
-msgstr ""
+msgstr "Actualizați parola de administrator"
 
 #: ../templates/admin.php:54
 msgid "Old password"
-msgstr ""
+msgstr "Parola veche"
 
 #: ../templates/admin.php:59
 msgid "Please enter your old password."
-msgstr ""
+msgstr "Introduceți parola veche."
 
 #: ../templates/admin.php:71
 msgid "Please enter a new password."
-msgstr ""
+msgstr "Introduceți o parolă nouă."
 
 #: ../templates/admin.php:83
 msgid "Please re-enter your new password."
-msgstr ""
+msgstr "Reintroduceți parola nouă."
 
 #: ../templates/admin.php:90 ../templates/admin.php:119
 #: ../templates/about.php:58 ../templates/wireguard.php:82
@@ -937,15 +937,15 @@ msgstr ""
 
 #: ../templates/admin.php:103
 msgid "Logout and enable limited user mode"
-msgstr ""
+msgstr "Deconectare și activarea modului utilizator limitat"
 
 #: ../templates/admin.php:114
 msgid "This action will save the limited user's credentials and logout the current admin user. Save and enable limited privilege mode?"
-msgstr ""
+msgstr "Această acțiune va salva datele de autentificare ale utilizatorului limitat și va deconecta administratorul curent. Salvați și activați modul cu privilegii limitate?"
 
 #: ../templates/admin.php:120
 msgid "Save and logout"
-msgstr ""
+msgstr "Salvați și deconectați-vă"
 
 #: ../templates/wg/configs.php:6
 msgid "Currently available WireGuard file configurations are displayed below."
@@ -3595,6 +3595,30 @@ msgstr "Pentru a vă conecta cu telefonul sau tableta, scanați codul QR de mai 
 #: ../app/lib/signprint.php:53
 msgid "For other devices, use the login credentials below."
 msgstr "Pentru alte dispozitive, utilizați datele de autentificare de mai jos."
+
+#: ../includes/login.php:45
+msgid "Login failed"
+msgstr "Autentificare eșuată"
+
+#: ../includes/admin.php:27
+msgid "Old password does not match"
+msgstr "Parola veche nu se potrivește"
+
+#: ../includes/admin.php:35
+msgid "Username must not be empty"
+msgstr "Numele de utilizator nu poate fi gol"
+
+#: ../includes/admin.php:55
+msgid "Admin login failed. Please try again."
+msgstr "Autentificarea administratorului a eșuat. Încercați din nou."
+
+#: ../includes/admin.php:67
+msgid "Limited privilege user mode enabled"
+msgstr "Modul utilizator cu privilegii limitate a fost activat"
+
+#: ../includes/admin.php:69
+msgid "Failed to enable limited privilege user mode"
+msgstr "Activarea modului utilizator cu privilegii limitate a eșuat"
 
 #: ../app/lib/signprint.php:63
 msgid "Network"

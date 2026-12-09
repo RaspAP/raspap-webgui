@@ -19,15 +19,15 @@ msgstr ""
 
 #: ../includes/login.php:71
 msgid "The new password must have at least 8 characters"
-msgstr ""
+msgstr "Mật khẩu mới phải có ít nhất 8 ký tự"
 
 #: ../includes/login.php:74
 msgid "New passwords do not match"
-msgstr ""
+msgstr "Mật khẩu mới không khớp"
 
 #: ../includes/login.php:82
 msgid "Failed to save the new password"
-msgstr ""
+msgstr "Không thể lưu mật khẩu mới"
 
 #: ../includes/dashboard.php:74
 #, php-format
@@ -234,7 +234,7 @@ msgstr "Thay đổi thời gian chờ đóng cảnh báo thành %s ms"
 #, php-format
 msgid "Too many failed logins. Try again in %d minute."
 msgid_plural "Too many failed logins. Try again in %d minutes."
-msgstr[0] ""
+msgstr[0] "Quá nhiều lần đăng nhập thất bại. Vui lòng thử lại sau %d phút."
 
 #: ../includes/functions.php:1242 ../templates/provider.php:36
 #: ../templates/restapi.php:46 ../templates/wifi_stations/network.php:48
@@ -412,7 +412,7 @@ msgstr "Nhập lại mật khẩu mới"
 
 #: ../templates/login.php:41
 msgid "Save password"
-msgstr ""
+msgstr "Lưu mật khẩu"
 
 #: ../templates/login.php:62
 msgid "Forgot password"
@@ -3589,6 +3589,30 @@ msgstr "Để kết nối với điện thoại hoặc máy tính bảng của b
 #: ../app/lib/signprint.php:53
 msgid "For other devices, use the login credentials below."
 msgstr "Đối với các thiết bị khác, hãy sử dụng thông tin đăng nhập dưới đây."
+
+#: ../includes/login.php:45
+msgid "Login failed"
+msgstr "Đăng nhập thất bại"
+
+#: ../includes/admin.php:27
+msgid "Old password does not match"
+msgstr "Mật khẩu cũ không khớp"
+
+#: ../includes/admin.php:35
+msgid "Username must not be empty"
+msgstr "Tên người dùng không được để trống"
+
+#: ../includes/admin.php:55
+msgid "Admin login failed. Please try again."
+msgstr "Đăng nhập quản trị viên thất bại. Vui lòng thử lại."
+
+#: ../includes/admin.php:67
+msgid "Limited privilege user mode enabled"
+msgstr "Đã bật chế độ người dùng với quyền hạn chế"
+
+#: ../includes/admin.php:69
+msgid "Failed to enable limited privilege user mode"
+msgstr "Không thể bật chế độ người dùng với quyền hạn chế"
 
 #: ../app/lib/signprint.php:63
 msgid "Network"

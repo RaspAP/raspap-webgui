@@ -19,15 +19,15 @@ msgstr ""
 
 #: ../includes/login.php:71
 msgid "The new password must have at least 8 characters"
-msgstr ""
+msgstr "Новый пароль должен содержать не менее 8 символов"
 
 #: ../includes/login.php:74
 msgid "New passwords do not match"
-msgstr ""
+msgstr "Новые пароли не совпадают"
 
 #: ../includes/login.php:82
 msgid "Failed to save the new password"
-msgstr ""
+msgstr "Не удалось сохранить новый пароль"
 
 #: ../includes/dashboard.php:74
 #, php-format
@@ -237,10 +237,10 @@ msgstr "Изменение таймаута закрытия предупреж�
 #, php-format
 msgid "Too many failed logins. Try again in %d minute."
 msgid_plural "Too many failed logins. Try again in %d minutes."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "Слишком много неудачных попыток входа. Повторите попытку через %d минуту."
+msgstr[1] "Слишком много неудачных попыток входа. Повторите попытку через %d минуты."
+msgstr[2] "Слишком много неудачных попыток входа. Повторите попытку через %d минут."
+msgstr[3] "Слишком много неудачных попыток входа. Повторите попытку через %d минут."
 
 #: ../includes/functions.php:1242 ../templates/provider.php:36
 #: ../templates/restapi.php:46 ../templates/wifi_stations/network.php:48
@@ -418,7 +418,7 @@ msgstr "Повторите новый пароль"
 
 #: ../templates/login.php:41
 msgid "Save password"
-msgstr ""
+msgstr "Сохранить пароль"
 
 #: ../templates/login.php:62
 msgid "Forgot password"
@@ -3598,6 +3598,30 @@ msgstr "Чтобы подключиться с помощью телефона �
 #: ../app/lib/signprint.php:53
 msgid "For other devices, use the login credentials below."
 msgstr "Для других устройств используйте указанные ниже учетные данные."
+
+#: ../includes/login.php:45
+msgid "Login failed"
+msgstr "Ошибка входа"
+
+#: ../includes/admin.php:27
+msgid "Old password does not match"
+msgstr "Старый пароль не совпадает"
+
+#: ../includes/admin.php:35
+msgid "Username must not be empty"
+msgstr "Имя пользователя не может быть пустым"
+
+#: ../includes/admin.php:55
+msgid "Admin login failed. Please try again."
+msgstr "Ошибка входа администратора. Повторите попытку."
+
+#: ../includes/admin.php:67
+msgid "Limited privilege user mode enabled"
+msgstr "Режим пользователя с ограниченными правами включён"
+
+#: ../includes/admin.php:69
+msgid "Failed to enable limited privilege user mode"
+msgstr "Не удалось включить режим пользователя с ограниченными правами"
 
 #: ../app/lib/signprint.php:63
 msgid "Network"
