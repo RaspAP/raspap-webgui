@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: raspap\n"
 "Report-Msgid-Bugs-To: Bill Zimmerman <billzimmerman@gmail.com>\n"
-"POT-Creation-Date: 2026-11-21 21:33+0000\n"
+"POT-Creation-Date: 2026-12-09 05:25+0000\n"
 "PO-Revision-Date: 2026-07-05 23:45\n"
 "Last-Translator: \n"
 "Language-Team: Dutch\n"
@@ -17,11 +17,15 @@ msgstr ""
 "X-Crowdin-File: /master/locale/messages.pot\n"
 "X-Crowdin-File-ID: 12\n"
 
+#: ../includes/login.php:45
+msgid "Login failed"
+msgstr "Inloggen mislukt"
+
 #: ../includes/login.php:71
 msgid "The new password must have at least 8 characters"
 msgstr "Het nieuwe wachtwoord moet minstens 8 tekens bevatten"
 
-#: ../includes/login.php:74
+#: ../includes/login.php:74 ../includes/admin.php:22
 msgid "New passwords do not match"
 msgstr "De nieuwe wachtwoorden komen niet overeen"
 
@@ -86,6 +90,26 @@ msgstr "Selecteer een land..."
 #, php-format
 msgid "Account information not available from %s's Linux CLI."
 msgstr "Accountinformatie niet beschikbaar via %s's Linux CLI."
+
+#: ../includes/admin.php:27
+msgid "Old password does not match"
+msgstr "Het oude wachtwoord komt niet overeen"
+
+#: ../includes/admin.php:35
+msgid "Username must not be empty"
+msgstr "De gebruikersnaam mag niet leeg zijn"
+
+#: ../includes/admin.php:55
+msgid "Admin login failed. Please try again."
+msgstr "Inloggen als beheerder mislukt. Probeer het opnieuw."
+
+#: ../includes/admin.php:67
+msgid "Limited privilege user mode enabled"
+msgstr "Gebruikersmodus met beperkte rechten ingeschakeld"
+
+#: ../includes/admin.php:69
+msgid "Failed to enable limited privilege user mode"
+msgstr "Gebruikersmodus met beperkte rechten kon niet worden ingeschakeld"
 
 #: ../includes/configure_client.php:60
 #: ../templates/wifi_stations/network.php:45 ../templates/wifi_stations.php:75
@@ -3592,30 +3616,6 @@ msgstr "Om verbinding te maken met je telefoon of tablet, scan je de QR-code hie
 #: ../app/lib/signprint.php:53
 msgid "For other devices, use the login credentials below."
 msgstr "Gebruik de onderstaande aanmeldingsgegevens voor andere apparaten."
-
-#: ../includes/login.php:45
-msgid "Login failed"
-msgstr "Inloggen mislukt"
-
-#: ../includes/admin.php:27
-msgid "Old password does not match"
-msgstr "Het oude wachtwoord komt niet overeen"
-
-#: ../includes/admin.php:35
-msgid "Username must not be empty"
-msgstr "De gebruikersnaam mag niet leeg zijn"
-
-#: ../includes/admin.php:55
-msgid "Admin login failed. Please try again."
-msgstr "Inloggen als beheerder mislukt. Probeer het opnieuw."
-
-#: ../includes/admin.php:67
-msgid "Limited privilege user mode enabled"
-msgstr "Gebruikersmodus met beperkte rechten ingeschakeld"
-
-#: ../includes/admin.php:69
-msgid "Failed to enable limited privilege user mode"
-msgstr "Gebruikersmodus met beperkte rechten kon niet worden ingeschakeld"
 
 #: ../app/lib/signprint.php:63
 msgid "Network"

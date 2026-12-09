@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: raspap\n"
 "Report-Msgid-Bugs-To: Bill Zimmerman <billzimmerman@gmail.com>\n"
-"POT-Creation-Date: 2026-11-21 21:33+0000\n"
+"POT-Creation-Date: 2026-12-09 05:25+0000\n"
 "PO-Revision-Date: 2026-07-05 23:45\n"
 "Last-Translator: \n"
 "Language-Team: Japanese\n"
@@ -17,11 +17,15 @@ msgstr ""
 "X-Crowdin-File: /master/locale/messages.pot\n"
 "X-Crowdin-File-ID: 12\n"
 
+#: ../includes/login.php:45
+msgid "Login failed"
+msgstr "ログインに失敗しました"
+
 #: ../includes/login.php:71
 msgid "The new password must have at least 8 characters"
 msgstr "新しいパスワードは8文字以上にしてください"
 
-#: ../includes/login.php:74
+#: ../includes/login.php:74 ../includes/admin.php:22
 msgid "New passwords do not match"
 msgstr "新しいパスワードが一致しません"
 
@@ -85,6 +89,26 @@ msgstr "国を選択..."
 #, php-format
 msgid "Account information not available from %s's Linux CLI."
 msgstr "%sの Linux CLI からは利用できないアカウント情報。"
+
+#: ../includes/admin.php:27
+msgid "Old password does not match"
+msgstr "旧パスワードが一致しません"
+
+#: ../includes/admin.php:35
+msgid "Username must not be empty"
+msgstr "ユーザー名を空にすることはできません"
+
+#: ../includes/admin.php:55
+msgid "Admin login failed. Please try again."
+msgstr "管理者ログインに失敗しました。もう一度お試しください。"
+
+#: ../includes/admin.php:67
+msgid "Limited privilege user mode enabled"
+msgstr "制限付き権限ユーザーモードを有効にしました"
+
+#: ../includes/admin.php:69
+msgid "Failed to enable limited privilege user mode"
+msgstr "制限付き権限ユーザーモードを有効にできませんでした"
 
 #: ../includes/configure_client.php:60
 #: ../templates/wifi_stations/network.php:45 ../templates/wifi_stations.php:75
@@ -3589,30 +3613,6 @@ msgstr "スマホやタブレットで接続するには、上のQRコードを�
 #: ../app/lib/signprint.php:53
 msgid "For other devices, use the login credentials below."
 msgstr "その他のデバイスの場合は、以下のログイン認証情報を使用してください。"
-
-#: ../includes/login.php:45
-msgid "Login failed"
-msgstr "ログインに失敗しました"
-
-#: ../includes/admin.php:27
-msgid "Old password does not match"
-msgstr "旧パスワードが一致しません"
-
-#: ../includes/admin.php:35
-msgid "Username must not be empty"
-msgstr "ユーザー名を空にすることはできません"
-
-#: ../includes/admin.php:55
-msgid "Admin login failed. Please try again."
-msgstr "管理者ログインに失敗しました。もう一度お試しください。"
-
-#: ../includes/admin.php:67
-msgid "Limited privilege user mode enabled"
-msgstr "制限付き権限ユーザーモードを有効にしました"
-
-#: ../includes/admin.php:69
-msgid "Failed to enable limited privilege user mode"
-msgstr "制限付き権限ユーザーモードを有効にできませんでした"
 
 #: ../app/lib/signprint.php:63
 msgid "Network"

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: RaspAP dev\n"
 "Report-Msgid-Bugs-To: Bill Zimmerman <billzimmerman@gmail.com>\n"
-"POT-Creation-Date: 2026-11-21 21:39+0000\n"
+"POT-Creation-Date: 2026-12-09 05:25+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,11 +18,15 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
+#: ../includes/login.php:45
+msgid "Login failed"
+msgstr ""
+
 #: ../includes/login.php:71
 msgid "The new password must have at least 8 characters"
 msgstr ""
 
-#: ../includes/login.php:74
+#: ../includes/login.php:74 ../includes/admin.php:22
 msgid "New passwords do not match"
 msgstr ""
 
@@ -86,6 +90,26 @@ msgstr ""
 #: ../includes/provider.php:400
 #, php-format
 msgid "Account information not available from %s's Linux CLI."
+msgstr ""
+
+#: ../includes/admin.php:27
+msgid "Old password does not match"
+msgstr ""
+
+#: ../includes/admin.php:35
+msgid "Username must not be empty"
+msgstr ""
+
+#: ../includes/admin.php:55
+msgid "Admin login failed. Please try again."
+msgstr ""
+
+#: ../includes/admin.php:67
+msgid "Limited privilege user mode enabled"
+msgstr ""
+
+#: ../includes/admin.php:69
+msgid "Failed to enable limited privilege user mode"
 msgstr ""
 
 #: ../includes/configure_client.php:60

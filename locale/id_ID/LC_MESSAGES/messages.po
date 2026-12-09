@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: raspap\n"
 "Report-Msgid-Bugs-To: Bill Zimmerman <billzimmerman@gmail.com>\n"
-"POT-Creation-Date: 2026-11-21 21:33+0000\n"
+"POT-Creation-Date: 2026-12-09 05:25+0000\n"
 "PO-Revision-Date: 2026-07-05 23:45\n"
 "Last-Translator: \n"
 "Language-Team: Indonesian\n"
@@ -17,11 +17,15 @@ msgstr ""
 "X-Crowdin-File: /master/locale/messages.pot\n"
 "X-Crowdin-File-ID: 12\n"
 
+#: ../includes/login.php:45
+msgid "Login failed"
+msgstr "Gagal masuk"
+
 #: ../includes/login.php:71
 msgid "The new password must have at least 8 characters"
 msgstr "Kata sandi baru harus terdiri dari minimal 8 karakter"
 
-#: ../includes/login.php:74
+#: ../includes/login.php:74 ../includes/admin.php:22
 msgid "New passwords do not match"
 msgstr "Kata sandi baru tidak cocok"
 
@@ -85,6 +89,26 @@ msgstr "Pilih negara..."
 #, php-format
 msgid "Account information not available from %s's Linux CLI."
 msgstr "Informasi akun tidak tersedia di CLI Linux %s."
+
+#: ../includes/admin.php:27
+msgid "Old password does not match"
+msgstr "Kata sandi lama tidak cocok"
+
+#: ../includes/admin.php:35
+msgid "Username must not be empty"
+msgstr "Nama pengguna tidak boleh kosong"
+
+#: ../includes/admin.php:55
+msgid "Admin login failed. Please try again."
+msgstr "Login administrator gagal. Silakan coba lagi."
+
+#: ../includes/admin.php:67
+msgid "Limited privilege user mode enabled"
+msgstr "Mode pengguna dengan hak akses terbatas diaktifkan"
+
+#: ../includes/admin.php:69
+msgid "Failed to enable limited privilege user mode"
+msgstr "Gagal mengaktifkan mode pengguna dengan hak akses terbatas"
 
 #: ../includes/configure_client.php:60
 #: ../templates/wifi_stations/network.php:45 ../templates/wifi_stations.php:75
@@ -3589,30 +3613,6 @@ msgstr "Untuk terhubung dengan ponsel atau tablet Anda, pindai kode QR di atas d
 #: ../app/lib/signprint.php:53
 msgid "For other devices, use the login credentials below."
 msgstr "Untuk perangkat lain, gunakan kredensial masuk di bawah ini."
-
-#: ../includes/login.php:45
-msgid "Login failed"
-msgstr "Gagal masuk"
-
-#: ../includes/admin.php:27
-msgid "Old password does not match"
-msgstr "Kata sandi lama tidak cocok"
-
-#: ../includes/admin.php:35
-msgid "Username must not be empty"
-msgstr "Nama pengguna tidak boleh kosong"
-
-#: ../includes/admin.php:55
-msgid "Admin login failed. Please try again."
-msgstr "Login administrator gagal. Silakan coba lagi."
-
-#: ../includes/admin.php:67
-msgid "Limited privilege user mode enabled"
-msgstr "Mode pengguna dengan hak akses terbatas diaktifkan"
-
-#: ../includes/admin.php:69
-msgid "Failed to enable limited privilege user mode"
-msgstr "Gagal mengaktifkan mode pengguna dengan hak akses terbatas"
 
 #: ../app/lib/signprint.php:63
 msgid "Network"

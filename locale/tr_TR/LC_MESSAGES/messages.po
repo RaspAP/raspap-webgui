@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: raspap\n"
 "Report-Msgid-Bugs-To: Bill Zimmerman <billzimmerman@gmail.com>\n"
-"POT-Creation-Date: 2026-11-21 21:33+0000\n"
+"POT-Creation-Date: 2026-12-09 05:25+0000\n"
 "PO-Revision-Date: 2026-07-05 23:45\n"
 "Last-Translator: \n"
 "Language-Team: Turkish\n"
@@ -17,11 +17,15 @@ msgstr ""
 "X-Crowdin-File: /master/locale/messages.pot\n"
 "X-Crowdin-File-ID: 12\n"
 
+#: ../includes/login.php:45
+msgid "Login failed"
+msgstr "Giriş başarısız"
+
 #: ../includes/login.php:71
 msgid "The new password must have at least 8 characters"
 msgstr "Yeni şifre en az 8 karakter olmalıdır"
 
-#: ../includes/login.php:74
+#: ../includes/login.php:74 ../includes/admin.php:22
 msgid "New passwords do not match"
 msgstr "Yeni şifreler eşleşmiyor"
 
@@ -86,6 +90,26 @@ msgstr "Bir ülke seçin..."
 #, php-format
 msgid "Account information not available from %s's Linux CLI."
 msgstr "Hesap bilgileri %s'un Linux CLI'sında mevcut değildir."
+
+#: ../includes/admin.php:27
+msgid "Old password does not match"
+msgstr "Eski şifre eşleşmiyor"
+
+#: ../includes/admin.php:35
+msgid "Username must not be empty"
+msgstr "Kullanıcı adı boş olamaz"
+
+#: ../includes/admin.php:55
+msgid "Admin login failed. Please try again."
+msgstr "Yönetici girişi başarısız. Lütfen tekrar deneyin."
+
+#: ../includes/admin.php:67
+msgid "Limited privilege user mode enabled"
+msgstr "Sınırlı yetkili kullanıcı modu etkinleştirildi"
+
+#: ../includes/admin.php:69
+msgid "Failed to enable limited privilege user mode"
+msgstr "Sınırlı yetkili kullanıcı modu etkinleştirilemedi"
 
 #: ../includes/configure_client.php:60
 #: ../templates/wifi_stations/network.php:45 ../templates/wifi_stations.php:75
@@ -3592,30 +3616,6 @@ msgstr "Telefonunuzla veya tabletinizle bağlanmak için kamera uygulamanızla y
 #: ../app/lib/signprint.php:53
 msgid "For other devices, use the login credentials below."
 msgstr "Diğer cihazlar için aşağıdaki oturum açma kimlik bilgilerini kullanın."
-
-#: ../includes/login.php:45
-msgid "Login failed"
-msgstr "Giriş başarısız"
-
-#: ../includes/admin.php:27
-msgid "Old password does not match"
-msgstr "Eski şifre eşleşmiyor"
-
-#: ../includes/admin.php:35
-msgid "Username must not be empty"
-msgstr "Kullanıcı adı boş olamaz"
-
-#: ../includes/admin.php:55
-msgid "Admin login failed. Please try again."
-msgstr "Yönetici girişi başarısız. Lütfen tekrar deneyin."
-
-#: ../includes/admin.php:67
-msgid "Limited privilege user mode enabled"
-msgstr "Sınırlı yetkili kullanıcı modu etkinleştirildi"
-
-#: ../includes/admin.php:69
-msgid "Failed to enable limited privilege user mode"
-msgstr "Sınırlı yetkili kullanıcı modu etkinleştirilemedi"
 
 #: ../app/lib/signprint.php:63
 msgid "Network"

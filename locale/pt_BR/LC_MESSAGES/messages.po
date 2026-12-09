@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: raspap\n"
 "Report-Msgid-Bugs-To: Bill Zimmerman <billzimmerman@gmail.com>\n"
-"POT-Creation-Date: 2026-11-21 21:33+0000\n"
+"POT-Creation-Date: 2026-12-09 05:25+0000\n"
 "PO-Revision-Date: 2026-07-05 23:45\n"
 "Last-Translator: \n"
 "Language-Team: Portuguese, Brazilian\n"
@@ -17,11 +17,15 @@ msgstr ""
 "X-Crowdin-File: /master/locale/messages.pot\n"
 "X-Crowdin-File-ID: 12\n"
 
+#: ../includes/login.php:45
+msgid "Login failed"
+msgstr "Falha no login"
+
 #: ../includes/login.php:71
 msgid "The new password must have at least 8 characters"
 msgstr "A nova senha deve ter pelo menos 8 caracteres"
 
-#: ../includes/login.php:74
+#: ../includes/login.php:74 ../includes/admin.php:22
 msgid "New passwords do not match"
 msgstr "As novas senhas não coincidem"
 
@@ -86,6 +90,26 @@ msgstr "Selecione um país..."
 #, php-format
 msgid "Account information not available from %s's Linux CLI."
 msgstr "Informações da conta não disponíveis na CLI do Linux do %s."
+
+#: ../includes/admin.php:27
+msgid "Old password does not match"
+msgstr "A senha antiga não confere"
+
+#: ../includes/admin.php:35
+msgid "Username must not be empty"
+msgstr "O nome de usuário não pode ficar vazio"
+
+#: ../includes/admin.php:55
+msgid "Admin login failed. Please try again."
+msgstr "Falha no login de administrador. Tente novamente."
+
+#: ../includes/admin.php:67
+msgid "Limited privilege user mode enabled"
+msgstr "Modo de usuário com privilégios limitados ativado"
+
+#: ../includes/admin.php:69
+msgid "Failed to enable limited privilege user mode"
+msgstr "Falha ao ativar o modo de usuário com privilégios limitados"
 
 #: ../includes/configure_client.php:60
 #: ../templates/wifi_stations/network.php:45 ../templates/wifi_stations.php:75
@@ -3592,30 +3616,6 @@ msgstr "Para se conectar com seu telefone ou tablet, escaneie o código QR acima
 #: ../app/lib/signprint.php:53
 msgid "For other devices, use the login credentials below."
 msgstr "Para outros dispositivos, use as credenciais de login abaixo."
-
-#: ../includes/login.php:45
-msgid "Login failed"
-msgstr "Falha no login"
-
-#: ../includes/admin.php:27
-msgid "Old password does not match"
-msgstr "A senha antiga não confere"
-
-#: ../includes/admin.php:35
-msgid "Username must not be empty"
-msgstr "O nome de usuário não pode ficar vazio"
-
-#: ../includes/admin.php:55
-msgid "Admin login failed. Please try again."
-msgstr "Falha no login de administrador. Tente novamente."
-
-#: ../includes/admin.php:67
-msgid "Limited privilege user mode enabled"
-msgstr "Modo de usuário com privilégios limitados ativado"
-
-#: ../includes/admin.php:69
-msgid "Failed to enable limited privilege user mode"
-msgstr "Falha ao ativar o modo de usuário com privilégios limitados"
 
 #: ../app/lib/signprint.php:63
 msgid "Network"

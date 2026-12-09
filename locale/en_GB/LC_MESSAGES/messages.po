@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: raspap\n"
 "Report-Msgid-Bugs-To: Bill Zimmerman <billzimmerman@gmail.com>\n"
-"POT-Creation-Date: 2026-11-21 21:33+0000\n"
+"POT-Creation-Date: 2026-12-09 05:25+0000\n"
 "PO-Revision-Date: 2026-07-05 23:45\n"
 "Last-Translator: \n"
 "Language-Team: English, United Kingdom\n"
@@ -17,11 +17,15 @@ msgstr ""
 "X-Crowdin-File: /master/locale/messages.pot\n"
 "X-Crowdin-File-ID: 12\n"
 
+#: ../includes/login.php:45
+msgid "Login failed"
+msgstr "Login failed"
+
 #: ../includes/login.php:71
 msgid "The new password must have at least 8 characters"
 msgstr "The new password must have at least 8 characters"
 
-#: ../includes/login.php:74
+#: ../includes/login.php:74 ../includes/admin.php:22
 msgid "New passwords do not match"
 msgstr "New passwords do not match"
 
@@ -86,6 +90,26 @@ msgstr "Select a country..."
 #, php-format
 msgid "Account information not available from %s's Linux CLI."
 msgstr "Account information not available from %s's Linux CLI."
+
+#: ../includes/admin.php:27
+msgid "Old password does not match"
+msgstr "Old password does not match"
+
+#: ../includes/admin.php:35
+msgid "Username must not be empty"
+msgstr "Username must not be empty"
+
+#: ../includes/admin.php:55
+msgid "Admin login failed. Please try again."
+msgstr "Admin login failed. Please try again."
+
+#: ../includes/admin.php:67
+msgid "Limited privilege user mode enabled"
+msgstr "Limited privilege user mode enabled"
+
+#: ../includes/admin.php:69
+msgid "Failed to enable limited privilege user mode"
+msgstr "Failed to enable limited privilege user mode"
 
 #: ../includes/configure_client.php:60
 #: ../templates/wifi_stations/network.php:45 ../templates/wifi_stations.php:75
@@ -3592,30 +3616,6 @@ msgstr "To connect with your phone or tablet, scan the QR code above with your c
 #: ../app/lib/signprint.php:53
 msgid "For other devices, use the login credentials below."
 msgstr "For other devices, use the login credentials below."
-
-#: ../includes/login.php:45
-msgid "Login failed"
-msgstr "Login failed"
-
-#: ../includes/admin.php:27
-msgid "Old password does not match"
-msgstr "Old password does not match"
-
-#: ../includes/admin.php:35
-msgid "Username must not be empty"
-msgstr "Username must not be empty"
-
-#: ../includes/admin.php:55
-msgid "Admin login failed. Please try again."
-msgstr "Admin login failed. Please try again."
-
-#: ../includes/admin.php:67
-msgid "Limited privilege user mode enabled"
-msgstr "Limited privilege user mode enabled"
-
-#: ../includes/admin.php:69
-msgid "Failed to enable limited privilege user mode"
-msgstr "Failed to enable limited privilege user mode"
 
 #: ../app/lib/signprint.php:63
 msgid "Network"

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: raspap\n"
 "Report-Msgid-Bugs-To: Bill Zimmerman <billzimmerman@gmail.com>\n"
-"POT-Creation-Date: 2026-11-21 21:33+0000\n"
+"POT-Creation-Date: 2026-12-09 05:25+0000\n"
 "PO-Revision-Date: 2026-07-05 23:45\n"
 "Last-Translator: \n"
 "Language-Team: French\n"
@@ -17,11 +17,15 @@ msgstr ""
 "X-Crowdin-File: /master/locale/messages.pot\n"
 "X-Crowdin-File-ID: 12\n"
 
+#: ../includes/login.php:45
+msgid "Login failed"
+msgstr "Échec de la connexion"
+
 #: ../includes/login.php:71
 msgid "The new password must have at least 8 characters"
 msgstr "Le nouveau mot de passe doit comporter au moins 8 caractères"
 
-#: ../includes/login.php:74
+#: ../includes/login.php:74 ../includes/admin.php:22
 msgid "New passwords do not match"
 msgstr "Les nouveaux mots de passe ne correspondent pas"
 
@@ -86,6 +90,26 @@ msgstr "Sélectionnez un pays..."
 #, php-format
 msgid "Account information not available from %s's Linux CLI."
 msgstr "Les informations sur le compte ne sont pas disponibles dans l'interface Linux CLI de %s."
+
+#: ../includes/admin.php:27
+msgid "Old password does not match"
+msgstr "L'ancien mot de passe ne correspond pas"
+
+#: ../includes/admin.php:35
+msgid "Username must not be empty"
+msgstr "Le nom d'utilisateur ne doit pas être vide"
+
+#: ../includes/admin.php:55
+msgid "Admin login failed. Please try again."
+msgstr "Échec de la connexion de l'administrateur. Veuillez réessayer."
+
+#: ../includes/admin.php:67
+msgid "Limited privilege user mode enabled"
+msgstr "Mode utilisateur à privilèges limités activé"
+
+#: ../includes/admin.php:69
+msgid "Failed to enable limited privilege user mode"
+msgstr "Échec de l'activation du mode utilisateur à privilèges limités"
 
 #: ../includes/configure_client.php:60
 #: ../templates/wifi_stations/network.php:45 ../templates/wifi_stations.php:75
@@ -3592,30 +3616,6 @@ msgstr "Pour vous connecter avec votre téléphone ou votre tablette, scannez le
 #: ../app/lib/signprint.php:53
 msgid "For other devices, use the login credentials below."
 msgstr "Pour les autres appareils, utilisez les identifiants de connexion ci-dessous."
-
-#: ../includes/login.php:45
-msgid "Login failed"
-msgstr "Échec de la connexion"
-
-#: ../includes/admin.php:27
-msgid "Old password does not match"
-msgstr "L'ancien mot de passe ne correspond pas"
-
-#: ../includes/admin.php:35
-msgid "Username must not be empty"
-msgstr "Le nom d'utilisateur ne doit pas être vide"
-
-#: ../includes/admin.php:55
-msgid "Admin login failed. Please try again."
-msgstr "Échec de la connexion de l'administrateur. Veuillez réessayer."
-
-#: ../includes/admin.php:67
-msgid "Limited privilege user mode enabled"
-msgstr "Mode utilisateur à privilèges limités activé"
-
-#: ../includes/admin.php:69
-msgid "Failed to enable limited privilege user mode"
-msgstr "Échec de l'activation du mode utilisateur à privilèges limités"
 
 #: ../app/lib/signprint.php:63
 msgid "Network"

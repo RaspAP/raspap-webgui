@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 1.2.1\n"
 "Report-Msgid-Bugs-To: Bill Zimmerman <billzimmerman@gmail.com>\n"
-"POT-Creation-Date: 2026-11-21 21:33+0000\n"
+"POT-Creation-Date: 2026-12-09 05:25+0000\n"
 "PO-Revision-Date: 2025-10-25 08:35+0000\n"
 "Last-Translator: Bill Zimmerman <billzimmerman@gmail.com>\n"
 "Language-Team: \n"
@@ -19,11 +19,15 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#: ../includes/login.php:45
+msgid "Login failed"
+msgstr "Login failed"
+
 #: ../includes/login.php:71
 msgid "The new password must have at least 8 characters"
 msgstr ""
 
-#: ../includes/login.php:74
+#: ../includes/login.php:74 ../includes/admin.php:22
 msgid "New passwords do not match"
 msgstr "New passwords do not match"
 
@@ -88,6 +92,26 @@ msgstr "Select a country..."
 #, php-format
 msgid "Account information not available from %s's Linux CLI."
 msgstr "Account information not available from %s's Linux CLI."
+
+#: ../includes/admin.php:27
+msgid "Old password does not match"
+msgstr "Old password does not match"
+
+#: ../includes/admin.php:35
+msgid "Username must not be empty"
+msgstr "Username must not be empty"
+
+#: ../includes/admin.php:55
+msgid "Admin login failed. Please try again."
+msgstr "Admin login failed. Please try again."
+
+#: ../includes/admin.php:67
+msgid "Limited privilege user mode enabled"
+msgstr "Limited privilege user mode enabled"
+
+#: ../includes/admin.php:69
+msgid "Failed to enable limited privilege user mode"
+msgstr "Failed to enable limited privilege user mode"
 
 #: ../includes/configure_client.php:60
 #: ../templates/wifi_stations/network.php:45 ../templates/wifi_stations.php:75
@@ -3730,29 +3754,14 @@ msgstr "Network"
 #~ msgid "Authentication settings"
 #~ msgstr "Authentication settings"
 
-#~ msgid "Username must not be empty"
-#~ msgstr "Username must not be empty"
-
 #~ msgid "Admin password updated"
 #~ msgstr "Admin password updated"
 
 #~ msgid "Failed to update admin password"
 #~ msgstr "Failed to update admin password"
 
-#~ msgid "Old password does not match"
-#~ msgstr "Old password does not match"
-
 #~ msgid "Please provide a valid password."
 #~ msgstr "Please provide a valid password."
-
-#~ msgid "Admin login failed. Please try again."
-#~ msgstr "Admin login failed. Please try again."
-
-#~ msgid "Limited privilege user mode enabled"
-#~ msgstr "Limited privilege user mode enabled"
-
-#~ msgid "Failed to enable limited privilege user mode"
-#~ msgstr "Failed to enable limited privilege user mode"
 
 #~ msgid "Admin credentials updated successfully"
 #~ msgstr "Admin credentials updated successfully"
@@ -4374,9 +4383,6 @@ msgstr "Network"
 
 #~ msgid "Restarting restapi.service"
 #~ msgstr "Restarting restapi.service"
-
-#~ msgid "Login failed"
-#~ msgstr "Login failed"
 
 #~ msgid "NTP Server"
 #~ msgstr "NTP Server"
