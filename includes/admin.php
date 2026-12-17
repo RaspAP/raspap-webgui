@@ -15,7 +15,11 @@ function DisplayAuthConfig($username)
         $avatar = '<span class="embed-avatar" style="background-image: url(\''. htmlspecialchars($avatarPath, ENT_QUOTES) . '\'"></span>';
     }
 
-    if (isset($_POST['authchangepw'])) {
+    // limited privilege (monitor) mode may only log in as admin or log out
+    $writeActions = ['authchangepw', 'authsavesettings', 'authlogout', 'resetAvatar'];
+    if (RASPI_MONITOR_ENABLED && array_intersect($writeActions, array_keys($_POST))) {
+        $status->addMessage(_('Settings cannot be changed in limited privilege user mode'), 'danger');
+    } elseif (isset($_POST['authchangepw'])) {
         $password = $config['admin_pass'];
         if (password_verify($_POST['oldpass'], $password)) {
             if ($_POST['newpass'] !== $_POST['newpassagain']) {
