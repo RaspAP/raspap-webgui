@@ -5,6 +5,14 @@ require_once '../../includes/session.php';
 require_once '../../includes/config.php';
 require_once '../../includes/authenticate.php';
 
+\RaspAP\Tokens\CSRF::requirePost();
+
+if (RASPI_MONITOR_ENABLED) {
+    http_response_code(403); // Forbidden
+    echo json_encode(['error' => 'Plugins cannot be installed in monitor mode']);
+    exit;
+}
+
 $pluginInstaller = \RaspAP\Plugins\PluginInstaller::getInstance();
 $plugin_uri = $_POST['plugin_uri'] ?? null;
 $plugin_version = $_POST['plugin_version'] ?? null;
