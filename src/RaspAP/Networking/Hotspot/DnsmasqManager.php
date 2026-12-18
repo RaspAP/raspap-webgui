@@ -353,7 +353,7 @@ class DnsmasqManager
      */
     public function remove(string $iface, StatusMessage $status): bool
     {
-        system('sudo rm '.RASPI_DNSMASQ_PREFIX.$iface.'.conf', $result);
+        system('sudo rm '.escapeshellarg(RASPI_DNSMASQ_PREFIX.$iface.'.conf'), $result);
         if ($result == 0) {
             $status->addMessage('Dnsmasq configuration for '.$iface.' removed.', 'success');
             return true;
@@ -376,7 +376,7 @@ class DnsmasqManager
         $syscnf = preg_grep('~\.(conf)$~', scandir($dir_conf));
         foreach ($syscnf as $cnf) {
             if ($cnf !== '090_adblock.conf' && !preg_match('/.*_'.$interface.'.conf/', $cnf)) {
-                system('sudo rm /etc/dnsmasq.d/'.$cnf, $result);
+                system('sudo rm '.escapeshellarg('/etc/dnsmasq.d/'.$cnf), $result);
                 return true;
             }
         }

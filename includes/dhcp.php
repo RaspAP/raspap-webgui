@@ -136,7 +136,12 @@ function saveDHCPConfig($status)
 {
     $dhcpcd = new DhcpcdManager();
     $dnsmasq = new DnsmasqManager();
-    $iface = $_POST['interface'];
+    $iface = $_POST['interface'] ?? '';
+
+    if (!is_string($iface) || !preg_match('/^[a-zA-Z0-9_.-]{1,15}$/', $iface)) {
+        $status->addMessage(_('Invalid interface name.'), 'danger');
+        return false;
+    }
 
     // Always save dhcpcd static IP config
     $errors = $dhcpcd->validate($_POST);
