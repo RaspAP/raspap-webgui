@@ -270,6 +270,12 @@ function _remove_sudoers() {
     sudo rm -f /etc/systemd/system/raspap-uplink-watchdog.service /etc/systemd/system/raspap-uplink-watchdog.timer \
         /usr/local/sbin/raspap-uplink-watchdog.sh /run/raspap/uplink-watchdog /run/raspap/uplink-watchdog.lock ||
         _install_error "Unable to remove the uplink watchdog"
+    # the hotspot schedule that the sudoers file allowed
+    sudo systemctl disable --now raspap-hotspot-schedule.timer 2> /dev/null || true
+    sudo rm -rf /etc/systemd/system/raspap-hotspot-schedule.service /etc/systemd/system/raspap-hotspot-schedule.timer \
+        /etc/systemd/system/raspap-hotspot-schedule.timer.d /usr/local/sbin/raspap-hotspot-schedule.sh \
+        /run/raspap/hotspot-schedule /run/raspap/hotspot-schedule.lock ||
+        _install_error "Unable to remove the hotspot schedule"
     sudo rm -f /usr/local/sbin/raspap-vnstat.sh || _install_error "Unable to remove raspap-vnstat.sh"
     sudo systemctl disable --now restapi.service 2> /dev/null || true
     sudo rm -rf /lib/systemd/system/restapi.service /etc/systemd/system/restapi.service.d ||

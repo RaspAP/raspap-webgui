@@ -1,0 +1,11 @@
+# Author: RaspAP
+
+[Unit]
+Description=Apply the RaspAP hotspot schedule
+# at boot, after the RaspAP daemon has started the hotspot
+After=raspapd.service hostapd.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/raspap-hotspot-schedule.sh apply
+User=root
