@@ -81,15 +81,19 @@ class HTTPAuth
     /*
      * Determines if the current request targets the login route.
      *
-     * The check is on the request path only, never the query string, so a
-     * value such as "?x=/login" cannot keep an unauthenticated request from
-     * being redirected to the login page.
+     * The check matches the full request path, not a query string or a
+     * trailing path segment, so neither "?x=/login" nor a PATH_INFO suffix
+     * can keep an unauthenticated request from a redirect to the login page.
      * return boolean
      */
     private function isLoginRoute(): bool
     {
-        $path = parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH) ?: '';
-        return basename(rtrim($path, '/')) === 'login';
+        if (($_SERVER['PATH_INFO'] ?? '') !== '/login') {
+            return false;
+        }
+        $script = realpath($_SERVER['SCRIPT_FILENAME'] ?? '');
+        return $script !== false
+            && $script === realpath(__DIR__ . '/../../../index.php');
     }
 
     /*        
