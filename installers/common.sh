@@ -1378,6 +1378,7 @@ function _patch_system_files() {
     sudo install -o root -g root -m 755 "$webroot_dir/installers/webaccess.sh" /usr/local/sbin/raspap-webaccess.sh || _install_status 1 "Unable to install web interface access script"
 
     _install_uplink_watchdog
+    _install_hotspot_schedule
     _install_vnstat_helper
 
     # Set ownership and permissions
@@ -1417,6 +1418,18 @@ function _install_uplink_watchdog() {
     sudo install -o root -g root -m 755 "$webroot_dir/installers/uplink-watchdog.sh" /usr/local/sbin/raspap-uplink-watchdog.sh || _install_status 1 "Unable to install uplink watchdog script"
     sudo install -o root -g root -m 644 "$webroot_dir/installers/raspap-uplink-watchdog.service" /etc/systemd/system/raspap-uplink-watchdog.service || _install_status 1 "Unable to install raspap-uplink-watchdog.service"
     sudo install -o root -g root -m 644 "$webroot_dir/installers/raspap-uplink-watchdog.timer" /etc/systemd/system/raspap-uplink-watchdog.timer || _install_status 1 "Unable to install raspap-uplink-watchdog.timer"
+    sudo systemctl daemon-reload
+}
+
+# Install the hotspot schedule. The timer runs as root and www-data can run
+# the script with sudo, so the script must be in a directory that only root
+# can change. The timer is off until a schedule is saved on the Hotspot page,
+# and an update keeps its state and times.
+function _install_hotspot_schedule() {
+    _install_log "Copying RaspAP hotspot schedule to /usr/local/sbin"
+    sudo install -o root -g root -m 755 "$webroot_dir/installers/hotspot-schedule.sh" /usr/local/sbin/raspap-hotspot-schedule.sh || _install_status 1 "Unable to install hotspot schedule script"
+    sudo install -o root -g root -m 644 "$webroot_dir/installers/raspap-hotspot-schedule.service" /etc/systemd/system/raspap-hotspot-schedule.service || _install_status 1 "Unable to install raspap-hotspot-schedule.service"
+    sudo install -o root -g root -m 644 "$webroot_dir/installers/raspap-hotspot-schedule.timer" /etc/systemd/system/raspap-hotspot-schedule.timer || _install_status 1 "Unable to install raspap-hotspot-schedule.timer"
     sudo systemctl daemon-reload
 }
 

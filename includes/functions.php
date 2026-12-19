@@ -1348,21 +1348,31 @@ function addCaptivePortalMessage($status): void
 }
 
 /**
- * Formats a time in the time zone of the system. PHP uses UTC when
- * date.timezone is not set, but the user expects the time of the device.
+ * Returns the time zone of the system. PHP uses UTC when date.timezone is
+ * not set, but the user expects the time zone of the device.
  *
- * @param int $timestamp
- * @return string time as HH:MM
+ * @return DateTimeZone
  */
-function formatSystemTime(int $timestamp): string
+function getSystemTimeZone(): DateTimeZone
 {
     $zone = trim((string)@file_get_contents('/etc/timezone'));
     if ($zone === '' && is_link('/etc/localtime')) {
         $zone = preg_replace('#^.*/zoneinfo/#', '', (string)readlink('/etc/localtime'));
     }
     try {
-        return (new DateTime('@' . $timestamp))->setTimezone(new DateTimeZone($zone ?: date_default_timezone_get()))->format('H:i');
+        return new DateTimeZone($zone ?: date_default_timezone_get());
     } catch (Exception $e) {
-        return date('H:i', $timestamp);
+        return new DateTimeZone(date_default_timezone_get());
     }
+}
+
+/**
+ * Formats a time in the time zone of the system
+ *
+ * @param int $timestamp
+ * @return string time as HH:MM
+ */
+function formatSystemTime(int $timestamp): string
+{
+    return (new DateTime('@' . $timestamp))->setTimezone(getSystemTimeZone())->format('H:i');
 }

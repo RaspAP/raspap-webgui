@@ -52,6 +52,7 @@
               <li class="nav-item"><a class="nav-link active" id="basictab" href="#basic" aria-controls="basic" data-bs-toggle="tab"><?php echo _("Basic"); ?></a></li>
               <li class="nav-item"><a class="nav-link" id="securitytab" href="#security" data-bs-toggle="tab"><?php echo _("Security"); ?></a></li>
               <li class="nav-item"><a class="nav-link" id="advancedtab" href="#advanced" data-bs-toggle="tab"><?php echo _("Advanced"); ?></a></li>
+              <li class="nav-item"><a class="nav-link" id="scheduletab" href="#schedule" data-bs-toggle="tab"><?php echo _("Schedule"); ?></a></li>
               <li class="nav-item"><a class="nav-link" id="logoutputtab" href="#logoutput" data-bs-toggle="tab"><?php echo _("Logging"); ?></a></li>
             </ul>
           </div>
@@ -61,6 +62,7 @@
             <?php echo renderTemplate("hostapd/basic", $__template_data) ?>
             <?php echo renderTemplate("hostapd/security", $__template_data) ?>
             <?php echo renderTemplate("hostapd/advanced", $__template_data) ?>
+            <?php echo renderTemplate("hostapd/schedule", $__template_data) ?>
             <?php echo renderTemplate("hostapd/logging", $__template_data) ?>
           </div><!-- /.tab-content -->
 
