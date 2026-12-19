@@ -158,63 +158,63 @@ msgstr "Intensidad de la señal"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:47
 msgid "Mon"
-msgstr ""
+msgstr "lun"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:48
 msgid "Tue"
-msgstr ""
+msgstr "mar"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:49
 msgid "Wed"
-msgstr ""
+msgstr "mié"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:50
 msgid "Thu"
-msgstr ""
+msgstr "jue"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:51
 msgid "Fri"
-msgstr ""
+msgstr "vie"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:52
 msgid "Sat"
-msgstr ""
+msgstr "sáb"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:53
 msgid "Sun"
-msgstr ""
+msgstr "dom"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:72
 msgid "Enter the off and on times of the hotspot schedule as HH:MM"
-msgstr ""
+msgstr "Ingrese las horas de apagado y encendido del horario de la zona activa en formato HH:MM"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:76
 msgid "The off and on times of the hotspot schedule must be different"
-msgstr ""
+msgstr "Las horas de apagado y encendido del horario de la zona activa deben ser diferentes"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:81
 msgid "Invalid day in the hotspot schedule"
-msgstr ""
+msgstr "Día no válido en el horario de la zona activa"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:86
 msgid "Select at least one day for the hotspot schedule"
-msgstr ""
+msgstr "Seleccione al menos un día para el horario de la zona activa"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:155
 msgid "Unable to save the hotspot schedule"
-msgstr ""
+msgstr "No se pudo guardar el horario de la zona activa"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:160
 msgid "Unable to apply the hotspot schedule"
-msgstr ""
+msgstr "No se pudo aplicar el horario de la zona activa"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:164
 msgid "Hotspot schedule saved"
-msgstr ""
+msgstr "Horario de la zona activa guardado"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:166
 msgid "Hotspot schedule turned off"
-msgstr ""
+msgstr "Horario de la zona activa desactivado"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotService.php:111
 msgid "WPA and WPA2"
@@ -2011,7 +2011,7 @@ msgstr "Seguridad"
 
 #: ../templates/hostapd.php:55 ../templates/hostapd/schedule.php:3
 msgid "Schedule"
-msgstr ""
+msgstr "Horario"
 
 #: ../templates/hostapd.php:75
 msgid "Information provided by hostapd"
@@ -3114,32 +3114,32 @@ msgstr "Escanee directamente este código QR o imprima en %s %sun cartel%s para 
 
 #: ../templates/hostapd/schedule.php:9
 msgid "Turn the hotspot off on a schedule"
-msgstr ""
+msgstr "Apagar la zona activa según un horario"
 
 #: ../templates/hostapd/schedule.php:12
 #, php-format
 msgid "Device time: %s (%s)"
-msgstr ""
+msgstr "Hora del dispositivo: %s (%s)"
 
 #: ../templates/hostapd/schedule.php:13
 msgid "The hotspot turns off at the off time on the selected days and turns on again at the on time. If the on time is earlier than the off time, the hotspot turns on the next day. The times are in the time zone of this device."
-msgstr ""
+msgstr "La zona activa se apaga a la hora de apagado en los días seleccionados y se enciende de nuevo a la hora de encendido. Si la hora de encendido es anterior a la hora de apagado, la zona activa se enciende al día siguiente. Las horas están en la zona horaria de este dispositivo."
 
 #: ../templates/hostapd/schedule.php:14
 msgid "The schedule applies when you save it: if the current time is in an off period, the hotspot turns off at once."
-msgstr ""
+msgstr "El horario se aplica al guardarlo: si la hora actual está dentro de un periodo de apagado, la zona activa se apaga de inmediato."
 
 #: ../templates/hostapd/schedule.php:20
 msgid "Off at"
-msgstr ""
+msgstr "Apagar a las"
 
 #: ../templates/hostapd/schedule.php:24
 msgid "On at"
-msgstr ""
+msgstr "Encender a las"
 
 #: ../templates/hostapd/schedule.php:30
 msgid "Days"
-msgstr ""
+msgstr "Días"
 
 #: ../templates/hostapd/advanced.php:9
 msgid "Bridged AP mode"

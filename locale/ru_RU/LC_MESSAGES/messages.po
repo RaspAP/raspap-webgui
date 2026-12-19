@@ -160,63 +160,63 @@ msgstr "Сила сигнала"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:47
 msgid "Mon"
-msgstr ""
+msgstr "Пн"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:48
 msgid "Tue"
-msgstr ""
+msgstr "Вт"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:49
 msgid "Wed"
-msgstr ""
+msgstr "Ср"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:50
 msgid "Thu"
-msgstr ""
+msgstr "Чт"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:51
 msgid "Fri"
-msgstr ""
+msgstr "Пт"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:52
 msgid "Sat"
-msgstr ""
+msgstr "Сб"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:53
 msgid "Sun"
-msgstr ""
+msgstr "Вс"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:72
 msgid "Enter the off and on times of the hotspot schedule as HH:MM"
-msgstr ""
+msgstr "Введите время выключения и включения в расписании точки доступа в формате HH:MM"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:76
 msgid "The off and on times of the hotspot schedule must be different"
-msgstr ""
+msgstr "Время выключения и включения в расписании точки доступа должно различаться"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:81
 msgid "Invalid day in the hotspot schedule"
-msgstr ""
+msgstr "Недопустимый день в расписании точки доступа"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:86
 msgid "Select at least one day for the hotspot schedule"
-msgstr ""
+msgstr "Выберите хотя бы один день для расписания точки доступа"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:155
 msgid "Unable to save the hotspot schedule"
-msgstr ""
+msgstr "Не удалось сохранить расписание точки доступа"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:160
 msgid "Unable to apply the hotspot schedule"
-msgstr ""
+msgstr "Не удалось применить расписание точки доступа"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:164
 msgid "Hotspot schedule saved"
-msgstr ""
+msgstr "Расписание точки доступа сохранено"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:166
 msgid "Hotspot schedule turned off"
-msgstr ""
+msgstr "Расписание точки доступа отключено"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotService.php:111
 msgid "WPA and WPA2"
@@ -2017,7 +2017,7 @@ msgstr "Безопасность"
 
 #: ../templates/hostapd.php:55 ../templates/hostapd/schedule.php:3
 msgid "Schedule"
-msgstr ""
+msgstr "Расписание"
 
 #: ../templates/hostapd.php:75
 msgid "Information provided by hostapd"
@@ -3120,32 +3120,32 @@ msgstr "Сканируйте этот QR-код напрямую или %s %sр�
 
 #: ../templates/hostapd/schedule.php:9
 msgid "Turn the hotspot off on a schedule"
-msgstr ""
+msgstr "Выключать точку доступа по расписанию"
 
 #: ../templates/hostapd/schedule.php:12
 #, php-format
 msgid "Device time: %s (%s)"
-msgstr ""
+msgstr "Время устройства: %s (%s)"
 
 #: ../templates/hostapd/schedule.php:13
 msgid "The hotspot turns off at the off time on the selected days and turns on again at the on time. If the on time is earlier than the off time, the hotspot turns on the next day. The times are in the time zone of this device."
-msgstr ""
+msgstr "В выбранные дни точка доступа выключается во время выключения и снова включается во время включения. Если время включения раньше времени выключения, точка доступа включается на следующий день. Время указано в часовом поясе этого устройства."
 
 #: ../templates/hostapd/schedule.php:14
 msgid "The schedule applies when you save it: if the current time is in an off period, the hotspot turns off at once."
-msgstr ""
+msgstr "Расписание применяется при сохранении: если текущее время попадает в период выключения, точка доступа сразу выключается."
 
 #: ../templates/hostapd/schedule.php:20
 msgid "Off at"
-msgstr ""
+msgstr "Выключить в"
 
 #: ../templates/hostapd/schedule.php:24
 msgid "On at"
-msgstr ""
+msgstr "Включить в"
 
 #: ../templates/hostapd/schedule.php:30
 msgid "Days"
-msgstr ""
+msgstr "Дни"
 
 #: ../templates/hostapd/advanced.php:9
 msgid "Bridged AP mode"

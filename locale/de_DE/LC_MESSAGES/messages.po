@@ -158,63 +158,63 @@ msgstr "Signalstärke"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:47
 msgid "Mon"
-msgstr ""
+msgstr "Mo"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:48
 msgid "Tue"
-msgstr ""
+msgstr "Di"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:49
 msgid "Wed"
-msgstr ""
+msgstr "Mi"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:50
 msgid "Thu"
-msgstr ""
+msgstr "Do"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:51
 msgid "Fri"
-msgstr ""
+msgstr "Fr"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:52
 msgid "Sat"
-msgstr ""
+msgstr "Sa"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:53
 msgid "Sun"
-msgstr ""
+msgstr "So"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:72
 msgid "Enter the off and on times of the hotspot schedule as HH:MM"
-msgstr ""
+msgstr "Geben Sie die Aus- und Einschaltzeit des Hotspot-Zeitplans im Format HH:MM ein"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:76
 msgid "The off and on times of the hotspot schedule must be different"
-msgstr ""
+msgstr "Die Aus- und Einschaltzeit des Hotspot-Zeitplans müssen sich unterscheiden"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:81
 msgid "Invalid day in the hotspot schedule"
-msgstr ""
+msgstr "Ungültiger Tag im Hotspot-Zeitplan"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:86
 msgid "Select at least one day for the hotspot schedule"
-msgstr ""
+msgstr "Wählen Sie mindestens einen Tag für den Hotspot-Zeitplan aus"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:155
 msgid "Unable to save the hotspot schedule"
-msgstr ""
+msgstr "Der Hotspot-Zeitplan konnte nicht gespeichert werden"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:160
 msgid "Unable to apply the hotspot schedule"
-msgstr ""
+msgstr "Der Hotspot-Zeitplan konnte nicht angewendet werden"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:164
 msgid "Hotspot schedule saved"
-msgstr ""
+msgstr "Hotspot-Zeitplan gespeichert"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:166
 msgid "Hotspot schedule turned off"
-msgstr ""
+msgstr "Hotspot-Zeitplan ausgeschaltet"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotService.php:111
 msgid "WPA and WPA2"
@@ -2011,7 +2011,7 @@ msgstr "Sicherheit"
 
 #: ../templates/hostapd.php:55 ../templates/hostapd/schedule.php:3
 msgid "Schedule"
-msgstr ""
+msgstr "Zeitplan"
 
 #: ../templates/hostapd.php:75
 msgid "Information provided by hostapd"
@@ -3114,32 +3114,32 @@ msgstr "Scannen Sie diesen QR-Code direkt oder %s %sdrucken Sie ein Schild%s fü
 
 #: ../templates/hostapd/schedule.php:9
 msgid "Turn the hotspot off on a schedule"
-msgstr ""
+msgstr "Hotspot nach Zeitplan ausschalten"
 
 #: ../templates/hostapd/schedule.php:12
 #, php-format
 msgid "Device time: %s (%s)"
-msgstr ""
+msgstr "Gerätezeit: %s (%s)"
 
 #: ../templates/hostapd/schedule.php:13
 msgid "The hotspot turns off at the off time on the selected days and turns on again at the on time. If the on time is earlier than the off time, the hotspot turns on the next day. The times are in the time zone of this device."
-msgstr ""
+msgstr "Der Hotspot schaltet sich an den ausgewählten Tagen zur Ausschaltzeit aus und zur Einschaltzeit wieder ein. Liegt die Einschaltzeit vor der Ausschaltzeit, schaltet sich der Hotspot am nächsten Tag ein. Die Zeiten gelten in der Zeitzone dieses Geräts."
 
 #: ../templates/hostapd/schedule.php:14
 msgid "The schedule applies when you save it: if the current time is in an off period, the hotspot turns off at once."
-msgstr ""
+msgstr "Der Zeitplan gilt ab dem Speichern: Liegt die aktuelle Zeit in einem Aus-Zeitraum, schaltet sich der Hotspot sofort aus."
 
 #: ../templates/hostapd/schedule.php:20
 msgid "Off at"
-msgstr ""
+msgstr "Aus um"
 
 #: ../templates/hostapd/schedule.php:24
 msgid "On at"
-msgstr ""
+msgstr "Ein um"
 
 #: ../templates/hostapd/schedule.php:30
 msgid "Days"
-msgstr ""
+msgstr "Tage"
 
 #: ../templates/hostapd/advanced.php:9
 msgid "Bridged AP mode"

@@ -158,63 +158,63 @@ msgstr "Ισχύς σήματος"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:47
 msgid "Mon"
-msgstr ""
+msgstr "Δευ"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:48
 msgid "Tue"
-msgstr ""
+msgstr "Τρι"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:49
 msgid "Wed"
-msgstr ""
+msgstr "Τετ"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:50
 msgid "Thu"
-msgstr ""
+msgstr "Πεμ"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:51
 msgid "Fri"
-msgstr ""
+msgstr "Παρ"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:52
 msgid "Sat"
-msgstr ""
+msgstr "Σαβ"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:53
 msgid "Sun"
-msgstr ""
+msgstr "Κυρ"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:72
 msgid "Enter the off and on times of the hotspot schedule as HH:MM"
-msgstr ""
+msgstr "Εισαγάγετε τις ώρες απενεργοποίησης και ενεργοποίησης του προγράμματος του hotspot σε μορφή HH:MM"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:76
 msgid "The off and on times of the hotspot schedule must be different"
-msgstr ""
+msgstr "Οι ώρες απενεργοποίησης και ενεργοποίησης του προγράμματος του hotspot πρέπει να διαφέρουν"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:81
 msgid "Invalid day in the hotspot schedule"
-msgstr ""
+msgstr "Μη έγκυρη ημέρα στο πρόγραμμα του hotspot"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:86
 msgid "Select at least one day for the hotspot schedule"
-msgstr ""
+msgstr "Επιλέξτε τουλάχιστον μία ημέρα για το πρόγραμμα του hotspot"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:155
 msgid "Unable to save the hotspot schedule"
-msgstr ""
+msgstr "Δεν ήταν δυνατή η αποθήκευση του προγράμματος του hotspot"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:160
 msgid "Unable to apply the hotspot schedule"
-msgstr ""
+msgstr "Δεν ήταν δυνατή η εφαρμογή του προγράμματος του hotspot"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:164
 msgid "Hotspot schedule saved"
-msgstr ""
+msgstr "Το πρόγραμμα του hotspot αποθηκεύτηκε"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:166
 msgid "Hotspot schedule turned off"
-msgstr ""
+msgstr "Το πρόγραμμα του hotspot απενεργοποιήθηκε"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotService.php:111
 msgid "WPA and WPA2"
@@ -2011,7 +2011,7 @@ msgstr "Ασφάλεια"
 
 #: ../templates/hostapd.php:55 ../templates/hostapd/schedule.php:3
 msgid "Schedule"
-msgstr ""
+msgstr "Πρόγραμμα"
 
 #: ../templates/hostapd.php:75
 msgid "Information provided by hostapd"
@@ -3114,32 +3114,32 @@ msgstr "%s %sΣαρώστε απευθείας αυτόν τον κωδικό QR
 
 #: ../templates/hostapd/schedule.php:9
 msgid "Turn the hotspot off on a schedule"
-msgstr ""
+msgstr "Απενεργοποίηση του hotspot βάσει προγράμματος"
 
 #: ../templates/hostapd/schedule.php:12
 #, php-format
 msgid "Device time: %s (%s)"
-msgstr ""
+msgstr "Ώρα συσκευής: %s (%s)"
 
 #: ../templates/hostapd/schedule.php:13
 msgid "The hotspot turns off at the off time on the selected days and turns on again at the on time. If the on time is earlier than the off time, the hotspot turns on the next day. The times are in the time zone of this device."
-msgstr ""
+msgstr "Το hotspot απενεργοποιείται την ώρα απενεργοποίησης τις επιλεγμένες ημέρες και ενεργοποιείται ξανά την ώρα ενεργοποίησης. Αν η ώρα ενεργοποίησης είναι νωρίτερα από την ώρα απενεργοποίησης, το hotspot ενεργοποιείται την επόμενη ημέρα. Οι ώρες είναι στη ζώνη ώρας αυτής της συσκευής."
 
 #: ../templates/hostapd/schedule.php:14
 msgid "The schedule applies when you save it: if the current time is in an off period, the hotspot turns off at once."
-msgstr ""
+msgstr "Το πρόγραμμα εφαρμόζεται μόλις το αποθηκεύσετε: αν η τρέχουσα ώρα βρίσκεται σε περίοδο απενεργοποίησης, το hotspot απενεργοποιείται αμέσως."
 
 #: ../templates/hostapd/schedule.php:20
 msgid "Off at"
-msgstr ""
+msgstr "Απενεργοποίηση στις"
 
 #: ../templates/hostapd/schedule.php:24
 msgid "On at"
-msgstr ""
+msgstr "Ενεργοποίηση στις"
 
 #: ../templates/hostapd/schedule.php:30
 msgid "Days"
-msgstr ""
+msgstr "Ημέρες"
 
 #: ../templates/hostapd/advanced.php:9
 msgid "Bridged AP mode"
