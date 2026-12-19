@@ -88,7 +88,7 @@ function DisplaySystem(&$extraFooterScripts)
             }
             // Save settings
             if ($good_input) {
-                exec("sudo /etc/raspap/lighttpd/configport.sh $serverPort $serverBind " .RASPI_LIGHTTPD_CONFIG. " ".$_SERVER['SERVER_NAME'], $return);
+                exec("sudo /etc/raspap/lighttpd/configport.sh $serverPort $serverBind " .RASPI_LIGHTTPD_CONFIG. " ".escapeshellarg($_SERVER['SERVER_NAME'] ?? ''), $return);
                 foreach ($return as $line) {
                     $status->addMessage($line, 'info');
                 }

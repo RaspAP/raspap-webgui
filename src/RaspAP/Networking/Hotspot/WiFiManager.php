@@ -382,8 +382,8 @@ class WiFiManager
     {
         $wpa_state = null;
         $connected_ssid = null;
-        $iface = $_SESSION['wifi_client_interface'];
-        
+        $iface = escapeshellarg($_SESSION['wifi_client_interface']);
+
         $cmd = "sudo wpa_cli -i $iface status";
         $status_output = shell_exec($cmd);
 
@@ -479,8 +479,8 @@ class WiFiManager
                 // clean up connections on old interface before switching
                 $old_iface = $_SESSION['wifi_client_interface'];
                 if ($old_iface && $old_iface !== $_POST['wifiClientInterface'] && validateInterface($old_iface)) {
-                    exec("sudo wpa_cli -i $old_iface disconnect");
-                    exec("sudo wpa_cli -i $old_iface disable_network all");
+                    exec('sudo wpa_cli -i ' . escapeshellarg($old_iface) . ' disconnect');
+                    exec('sudo wpa_cli -i ' . escapeshellarg($old_iface) . ' disable_network all');
                     // the NetworkManager connections of RaspAP stay on the old
                     // interface otherwise, and connect it again
                     (new \RaspAP\Networking\NetworkManagerClient())->purge($old_iface);
@@ -511,9 +511,9 @@ class WiFiManager
      */
     public function reinitializeWPA($force)
     {
-        $iface = $_SESSION['wifi_client_interface'];
+        $iface = escapeshellarg($_SESSION['wifi_client_interface']);
         if ($force == true) {
-            $cmd = "sudo rm -f /var/run/wpa_supplicant/" . $iface;
+            $cmd = "sudo rm -f " . escapeshellarg('/var/run/wpa_supplicant/' . $_SESSION['wifi_client_interface']);
             $result = shell_exec($cmd);
             $cmd = "sudo /sbin/wpa_supplicant -i $iface -c /etc/wpa_supplicant/wpa_supplicant.conf -B 2>&1";
             $result = shell_exec($cmd);
@@ -593,8 +593,7 @@ class WiFiManager
             error_log("wpa_supplicant not available for interface, attempting to start it");
 
             // try starting wpa_supplicant for this interface
-            $unescapedIface = trim($iface, "'\"");
-            $startCmd = "sudo /sbin/wpa_supplicant -i $unescapedIface -c /etc/wpa_supplicant/wpa_supplicant.conf -B 2>&1";
+            $startCmd = "sudo /sbin/wpa_supplicant -i $iface -c /etc/wpa_supplicant/wpa_supplicant.conf -B 2>&1";
             $startResult = shell_exec($startCmd);
             sleep(2);
 

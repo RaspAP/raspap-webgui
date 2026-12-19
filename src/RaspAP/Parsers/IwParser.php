@@ -27,7 +27,7 @@ class IwParser
         $phy = $return[0];
 
         // Fetch 'iw info' output for phy
-        $this->iw_output = shell_exec("iw $phy info");
+        $this->iw_output = shell_exec("iw " . escapeshellarg((string)$phy) . " info");
     }
 
     /**

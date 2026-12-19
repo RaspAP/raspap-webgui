@@ -45,7 +45,7 @@ function DisplayNetworkingConfig(&$extraFooterScripts)
     handleBtnActions($status);
 
     if (isset($staInterface)) {
-        exec('iwgetid '. $staInterface. ' -r', $wifiNetworkID);
+        exec('iwgetid '. escapeshellarg($staInterface). ' -r', $wifiNetworkID);
         if (!empty($wifiNetworkID[0])) {
             $state = "";
         } else {
@@ -124,6 +124,12 @@ function handleBtnActions($status)
         $staInterface = $_POST['staInterface'] ?? null;
         $outputInterface = $_POST['outputInterface'] ?? null;
         $optConfigOutput = $_POST['optConfigOutput'] ?? null;
+        foreach ([$staInterface, $outputInterface] as $iface) {
+            if ($iface !== null && !isValidInterfaceName($iface)) {
+                $status->addMessage(_('Invalid interface name.'), 'danger');
+                return;
+            }
+        }
         $outputIfaceEscaped = escapeshellarg($outputInterface);
         $staIfaceEscaped = escapeshellarg($staInterface);
 
@@ -332,7 +338,7 @@ function saveDnsmasqConfig($outputInterface, $outputDefault, $status)
     $cfg = join(PHP_EOL, $cfg);
     $status->addMessage(sprintf(_('Dnsmasq configuration for %s added'), $outputInterface), 'success');
     file_put_contents("/tmp/dnsmasqdata", $cfg);
-    system('sudo cp /tmp/dnsmasqdata '.RASPI_DNSMASQ_PREFIX.$outputInterface.'.conf', $return);
+    system('sudo cp /tmp/dnsmasqdata '.escapeshellarg(RASPI_DNSMASQ_PREFIX.$outputInterface.'.conf'), $return);
 }
 
 /**

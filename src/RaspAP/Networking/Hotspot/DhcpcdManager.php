@@ -417,7 +417,7 @@ class DhcpcdManager
      */
     public function getIfaceMetric($iface)
     {
-        $metric = shell_exec("ip -o -4 route show dev ".$iface." | awk '/metric/ {print \$NF; exit}'");
+        $metric = shell_exec("ip -o -4 route show dev ".escapeshellarg($iface)." | awk '/metric/ {print \$NF; exit}'");
         if (isset($metric)) {
             $metric = (int)$metric;
             return $metric;

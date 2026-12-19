@@ -908,6 +908,18 @@ function loadFooterScripts($extraFooterScripts)
 }
 
 /**
+ * Checks that a network interface name is safe to use in paths and commands.
+ * It does not check that the interface exists, see validateInterface().
+ *
+ * @param mixed $interface
+ * @return bool
+ */
+function isValidInterfaceName($interface): bool
+{
+    return is_string($interface) && preg_match('/^[a-zA-Z0-9_.-]{1,15}$/D', $interface) === 1;
+}
+
+/**
  * Validate whether the given network interface exists on the system.
  * This function retrieves all currently available network interfaces using the `ip link show` command
  * and checks if the provided interface name is in the list.
@@ -958,7 +970,7 @@ function getCountryCodes($locale = 'en', $flag = true) {
     if ($flag && $compat) {
         $opt = '--flag';
     }
-    exec("isoquery $opt --locale $locale | awk -F'\t' '{print $5 \"\t\" $0}' | sort | cut -f2-", $output);
+    exec("isoquery $opt --locale " . escapeshellarg($locale) . " | awk -F'\t' '{print $5 \"\t\" $0}' | sort | cut -f2-", $output);
 
     $countryData = [];
     foreach ($output as $line) {
@@ -1179,7 +1191,7 @@ function getUserAvatar()
 function isPredictableIfaceName($interface)
 {
     $pattern = '/^(eth|en|wlan|wlp|eno)[0-9]+$/';
-    $enx_pattern = '/^enx|^wlx[0-9a-fA-F]{12}$/';
+    $enx_pattern = '/^(enx|wlx)[0-9a-fA-F]{12}$/';
     if (preg_match($pattern, $interface) ||
         preg_match($enx_pattern, $interface)) {
         return true;

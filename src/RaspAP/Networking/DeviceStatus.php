@@ -51,7 +51,7 @@ class DeviceStatus
 
         $result['isAP'] = isAccessPoint($dev);
 
-        exec("iw dev $dev link 2>/dev/null", $iwOutput);
+        exec("iw dev " . escapeshellarg($dev) . " link 2>/dev/null", $iwOutput);
         if (empty($iwOutput)) {
             return $result;
         }
@@ -93,7 +93,7 @@ class DeviceStatus
 
     private function interfaceIsUp(string $dev): bool
     {
-        exec("ip link show $dev 2>/dev/null | grep -q 'state UP'", $out, $code);
+        exec("ip link show " . escapeshellarg($dev) . " 2>/dev/null | grep -q 'state UP'", $out, $code);
         return $code === 0;
     }
 
