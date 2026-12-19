@@ -172,6 +172,8 @@ function DisplayHostAPDConfig()
     $serviceStatus = $hostapdstatus[0] == 0 ? "down" : "up";
     $schedule = HotspotSchedule::fromIni($arrHostapdConf);
     $scheduleDays = HotspotSchedule::getDays();
+    $deviceTime = formatSystemTime(time());
+    $deviceTimeZone = getSystemTimeZone()->getName();
 
     echo renderTemplate(
         "hostapd", compact(
@@ -193,7 +195,9 @@ function DisplayHostAPDConfig()
             "logOutput",
             "logLevels",
             "schedule",
-            "scheduleDays"
+            "scheduleDays",
+            "deviceTime",
+            "deviceTimeZone"
         )
     );
 }
