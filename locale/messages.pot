@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: RaspAP dev\n"
 "Report-Msgid-Bugs-To: Bill Zimmerman <billzimmerman@gmail.com>\n"
-"POT-Creation-Date: 2026-12-19 01:21+0000\n"
+"POT-Creation-Date: 2026-12-19 17:59+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -155,6 +155,66 @@ msgstr ""
 
 #: ../src/RaspAP/Networking/Hotspot/WiFiManager.php:565
 msgid "Signal strength"
+msgstr ""
+
+#: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:47
+msgid "Mon"
+msgstr ""
+
+#: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:48
+msgid "Tue"
+msgstr ""
+
+#: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:49
+msgid "Wed"
+msgstr ""
+
+#: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:50
+msgid "Thu"
+msgstr ""
+
+#: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:51
+msgid "Fri"
+msgstr ""
+
+#: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:52
+msgid "Sat"
+msgstr ""
+
+#: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:53
+msgid "Sun"
+msgstr ""
+
+#: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:72
+msgid "Enter the off and on times of the hotspot schedule as HH:MM"
+msgstr ""
+
+#: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:76
+msgid "The off and on times of the hotspot schedule must be different"
+msgstr ""
+
+#: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:81
+msgid "Invalid day in the hotspot schedule"
+msgstr ""
+
+#: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:86
+msgid "Select at least one day for the hotspot schedule"
+msgstr ""
+
+#: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:155
+msgid "Unable to save the hotspot schedule"
+msgstr ""
+
+#: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:160
+msgid "Unable to apply the hotspot schedule"
+msgstr ""
+
+#: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:164
+msgid "Hotspot schedule saved"
+msgstr ""
+
+#: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:166
+msgid "Hotspot schedule turned off"
 msgstr ""
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotService.php:111
@@ -1566,7 +1626,7 @@ msgid "Configurations"
 msgstr ""
 
 #: ../templates/openvpn.php:47 ../templates/adblock.php:46
-#: ../templates/hostapd.php:55 ../templates/dhcp.php:55
+#: ../templates/hostapd.php:56 ../templates/dhcp.php:55
 #: ../templates/openvpn/logging.php:3 ../templates/wireguard.php:49
 #: ../templates/dhcp/logging.php:3 ../templates/hostapd/logging.php:3
 #: ../templates/adblock/logging.php:3 ../templates/wg/logging.php:5
@@ -1950,15 +2010,19 @@ msgstr ""
 msgid "Security"
 msgstr ""
 
-#: ../templates/hostapd.php:73
+#: ../templates/hostapd.php:55 ../templates/hostapd/schedule.php:3
+msgid "Schedule"
+msgstr ""
+
+#: ../templates/hostapd.php:75
 msgid "Information provided by hostapd"
 msgstr ""
 
-#: ../templates/hostapd.php:87
+#: ../templates/hostapd.php:89
 msgid "Executing RaspAP service start"
 msgstr ""
 
-#: ../templates/hostapd.php:93 ../templates/system.php:56
+#: ../templates/hostapd.php:95 ../templates/system.php:56
 #: ../templates/system.php:74 ../templates/system.php:109
 #: ../templates/system.php:127 ../templates/system.php:159
 #: ../templates/configure_client.php:75
@@ -3047,6 +3111,35 @@ msgstr ""
 #: ../templates/hostapd/security.php:32
 #, php-format
 msgid "Scan this QR code directly or %s %sprint a sign%s for your users."
+msgstr ""
+
+#: ../templates/hostapd/schedule.php:9
+msgid "Turn the hotspot off on a schedule"
+msgstr ""
+
+#: ../templates/hostapd/schedule.php:12
+#, php-format
+msgid "Device time: %s (%s)"
+msgstr ""
+
+#: ../templates/hostapd/schedule.php:13
+msgid "The hotspot turns off at the off time on the selected days and turns on again at the on time. If the on time is earlier than the off time, the hotspot turns on the next day. The times are in the time zone of this device."
+msgstr ""
+
+#: ../templates/hostapd/schedule.php:14
+msgid "The schedule applies when you save it: if the current time is in an off period, the hotspot turns off at once."
+msgstr ""
+
+#: ../templates/hostapd/schedule.php:20
+msgid "Off at"
+msgstr ""
+
+#: ../templates/hostapd/schedule.php:24
+msgid "On at"
+msgstr ""
+
+#: ../templates/hostapd/schedule.php:30
+msgid "Days"
 msgstr ""
 
 #: ../templates/hostapd/advanced.php:9
