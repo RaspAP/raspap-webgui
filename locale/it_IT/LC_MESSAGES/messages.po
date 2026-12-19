@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: raspap\n"
 "Report-Msgid-Bugs-To: Bill Zimmerman <billzimmerman@gmail.com>\n"
-"POT-Creation-Date: 2026-12-18 00:33+0000\n"
+"POT-Creation-Date: 2026-12-19 01:21+0000\n"
 "PO-Revision-Date: 2026-07-05 23:45\n"
 "Last-Translator: \n"
 "Language-Team: Italian\n"
@@ -47,7 +47,7 @@ msgstr "Password"
 msgid "Dashboard"
 msgstr "Cruscotto"
 
-#: ../src/RaspAP/UI/Sidebar.php:19 ../includes/functions.php:1244
+#: ../src/RaspAP/UI/Sidebar.php:19 ../includes/functions.php:1256
 #: ../templates/hostapd.php:14
 msgid "Hotspot"
 msgstr "Hotspot"
@@ -227,7 +227,7 @@ msgid "Metric value configured for the %s interface."
 msgstr "Valore metrico configurato per l'interfaccia %s."
 
 #: ../src/RaspAP/Networking/Hotspot/DhcpcdManager.php:228
-#: ../includes/dhcp.php:142
+#: ../includes/dhcp.php:142 ../includes/networking.php:129
 msgid "Invalid interface name."
 msgstr "Nome dell'interfaccia non valido."
 
@@ -362,7 +362,7 @@ msgstr "Impostazioni"
 
 #: ../plugins-available/Tailscale/templates/main.php:71
 #: ../plugins-available/Captive/templates/main.php:51
-#: ../includes/functions.php:1242 ../templates/provider.php:36
+#: ../includes/functions.php:1254 ../templates/provider.php:36
 #: ../templates/restapi.php:46 ../templates/wifi_stations/network.php:48
 msgid "Status"
 msgstr "Stato"
@@ -1381,43 +1381,43 @@ msgstr[1] ""
 msgid "VPN"
 msgstr "VPN"
 
-#: ../includes/functions.php:1131
+#: ../includes/functions.php:1143
 #, php-format
 msgid "Too many failed logins. Try again in %d minute."
 msgid_plural "Too many failed logins. Try again in %d minutes."
 msgstr[0] "Troppi accessi non riusciti. Riprova tra %d minuto."
 msgstr[1] "Troppi accessi non riusciti. Riprova tra %d minuti."
 
-#: ../includes/functions.php:1247
+#: ../includes/functions.php:1259
 msgid "Mem Use"
 msgstr "Uso della memoria"
 
-#: ../includes/functions.php:1250
+#: ../includes/functions.php:1262
 msgid "CPU"
 msgstr "CPU"
 
-#: ../includes/functions.php:1319
+#: ../includes/functions.php:1331
 msgid "Open the login page"
 msgstr ""
 
-#: ../includes/functions.php:1322
+#: ../includes/functions.php:1334
 msgid "The uplink network needs a login (captive portal). The VPN tunnel can not connect until the login."
 msgstr ""
 
-#: ../includes/functions.php:1324
+#: ../includes/functions.php:1336
 msgid "Allow the login for 5 minutes"
 msgstr ""
 
-#: ../includes/functions.php:1326
+#: ../includes/functions.php:1338
 msgid "The uplink network needs a login (captive portal). On a device that is connected to the hotspot, open a website that starts with http://. The login page of the network then opens. After the login, the VPN tunnel connects again."
 msgstr ""
 
-#: ../includes/functions.php:1330
+#: ../includes/functions.php:1342
 #, php-format
 msgid "The login is allowed until %s."
 msgstr ""
 
-#: ../includes/functions.php:1332
+#: ../includes/functions.php:1344
 msgid "End the login now"
 msgstr ""
 
@@ -1445,67 +1445,67 @@ msgstr "Modifica del timeout di chiusura degli avvisi a %s ms"
 msgid "not configured"
 msgstr "non configurato"
 
-#: ../includes/networking.php:137
+#: ../includes/networking.php:143
 #, php-format
 msgid "Attempting to enable routing between %s and %s interfaces"
 msgstr "Tentativo di abilitare il routing tra le interfacce %s e %s"
 
-#: ../includes/networking.php:147
+#: ../includes/networking.php:153
 #, php-format
 msgid "Attempting to restart routing between %s and %s interfaces"
 msgstr "Tentativo di riavviare il routing tra le interfacce %s e %s"
 
-#: ../includes/networking.php:151
+#: ../includes/networking.php:157
 #, php-format
 msgid "Attempting to disable routing between %s and %s interfaces"
 msgstr "Tentativo di disabilitare il routing tra le interfacce %s e %s"
 
-#: ../includes/networking.php:253
+#: ../includes/networking.php:259
 #, php-format
 msgid "DHCP configuration for %s enabled"
 msgstr "Configurazione DHCP per %s abilitata"
 
-#: ../includes/networking.php:260
+#: ../includes/networking.php:266
 #, php-format
 msgid "DHCP configuration for %s added"
 msgstr "Aggiunta la configurazione DHCP per %s"
 
-#: ../includes/networking.php:266
+#: ../includes/networking.php:272
 #, php-format
 msgid "DHCP configuration for %s updated"
 msgstr "Configurazione DHCP per %s aggiornata"
 
-#: ../includes/networking.php:272
+#: ../includes/networking.php:278
 #, php-format
 msgid "No default DHCP configuration exists for the %s interface"
 msgstr "Non esiste una configurazione DHCP predefinita per l'interfaccia %s."
 
-#: ../includes/networking.php:273
+#: ../includes/networking.php:279
 #, php-format
 msgid "Configure a static IP and DHCP for this interface in DHCP Server settings"
 msgstr "Configurare un IP statico e un DHCP per questa interfaccia nelle impostazioni del server DHCP."
 
-#: ../includes/networking.php:307
+#: ../includes/networking.php:313
 #, php-format
 msgid "DHCP configuration for %s removed"
 msgstr ""
 
-#: ../includes/networking.php:309
+#: ../includes/networking.php:315
 #, php-format
 msgid "Failed to remove DHCP configuration for %s"
 msgstr ""
 
-#: ../includes/networking.php:333
+#: ../includes/networking.php:339
 #, php-format
 msgid "Dnsmasq configuration for %s added"
 msgstr ""
 
-#: ../includes/networking.php:352
+#: ../includes/networking.php:358
 #, php-format
 msgid "Dnsmasq configuration for %s removed"
 msgstr ""
 
-#: ../includes/networking.php:354
+#: ../includes/networking.php:360
 #, php-format
 msgid "Failed to remove dnsmasq configuration for %s"
 msgstr ""

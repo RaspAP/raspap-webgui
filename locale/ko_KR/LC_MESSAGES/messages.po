@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: raspap\n"
 "Report-Msgid-Bugs-To: Bill Zimmerman <billzimmerman@gmail.com>\n"
-"POT-Creation-Date: 2026-12-18 00:33+0000\n"
+"POT-Creation-Date: 2026-12-19 01:21+0000\n"
 "PO-Revision-Date: 2026-07-05 23:45\n"
 "Last-Translator: \n"
 "Language-Team: Korean\n"
@@ -47,7 +47,7 @@ msgstr "비밀번호"
 msgid "Dashboard"
 msgstr "대시보드"
 
-#: ../src/RaspAP/UI/Sidebar.php:19 ../includes/functions.php:1244
+#: ../src/RaspAP/UI/Sidebar.php:19 ../includes/functions.php:1256
 #: ../templates/hostapd.php:14
 msgid "Hotspot"
 msgstr "핫스팟"
@@ -226,7 +226,7 @@ msgid "Metric value configured for the %s interface."
 msgstr "%s 인터페이스에 대해 구성된 메트릭 값입니다."
 
 #: ../src/RaspAP/Networking/Hotspot/DhcpcdManager.php:228
-#: ../includes/dhcp.php:142
+#: ../includes/dhcp.php:142 ../includes/networking.php:129
 msgid "Invalid interface name."
 msgstr "잘못된 인터페이스 이름입니다."
 
@@ -361,7 +361,7 @@ msgstr "설정"
 
 #: ../plugins-available/Tailscale/templates/main.php:71
 #: ../plugins-available/Captive/templates/main.php:51
-#: ../includes/functions.php:1242 ../templates/provider.php:36
+#: ../includes/functions.php:1254 ../templates/provider.php:36
 #: ../templates/restapi.php:46 ../templates/wifi_stations/network.php:48
 msgid "Status"
 msgstr "상태"
@@ -1379,42 +1379,42 @@ msgstr[0] ""
 msgid "VPN"
 msgstr "VPN"
 
-#: ../includes/functions.php:1131
+#: ../includes/functions.php:1143
 #, php-format
 msgid "Too many failed logins. Try again in %d minute."
 msgid_plural "Too many failed logins. Try again in %d minutes."
 msgstr[0] "로그인 실패 횟수가 너무 많습니다. %d분 후에 다시 시도하세요."
 
-#: ../includes/functions.php:1247
+#: ../includes/functions.php:1259
 msgid "Mem Use"
 msgstr "메모리 사용"
 
-#: ../includes/functions.php:1250
+#: ../includes/functions.php:1262
 msgid "CPU"
 msgstr "CPU"
 
-#: ../includes/functions.php:1319
+#: ../includes/functions.php:1331
 msgid "Open the login page"
 msgstr ""
 
-#: ../includes/functions.php:1322
+#: ../includes/functions.php:1334
 msgid "The uplink network needs a login (captive portal). The VPN tunnel can not connect until the login."
 msgstr ""
 
-#: ../includes/functions.php:1324
+#: ../includes/functions.php:1336
 msgid "Allow the login for 5 minutes"
 msgstr ""
 
-#: ../includes/functions.php:1326
+#: ../includes/functions.php:1338
 msgid "The uplink network needs a login (captive portal). On a device that is connected to the hotspot, open a website that starts with http://. The login page of the network then opens. After the login, the VPN tunnel connects again."
 msgstr ""
 
-#: ../includes/functions.php:1330
+#: ../includes/functions.php:1342
 #, php-format
 msgid "The login is allowed until %s."
 msgstr ""
 
-#: ../includes/functions.php:1332
+#: ../includes/functions.php:1344
 msgid "End the login now"
 msgstr ""
 
@@ -1442,67 +1442,67 @@ msgstr "알림 닫기 시간 초과를 %s ms로 변경"
 msgid "not configured"
 msgstr "구성되지 않음"
 
-#: ../includes/networking.php:137
+#: ../includes/networking.php:143
 #, php-format
 msgid "Attempting to enable routing between %s and %s interfaces"
 msgstr "%s 및 %s 인터페이스 간 라우팅을 사용하도록 설정하려고 합니다."
 
-#: ../includes/networking.php:147
+#: ../includes/networking.php:153
 #, php-format
 msgid "Attempting to restart routing between %s and %s interfaces"
 msgstr "%s 및 %s 인터페이스 간 라우팅을 다시 시작하려고 합니다."
 
-#: ../includes/networking.php:151
+#: ../includes/networking.php:157
 #, php-format
 msgid "Attempting to disable routing between %s and %s interfaces"
 msgstr "%s 및 %s 인터페이스 간 라우팅을 사용하지 않도록 설정하려고 합니다."
 
-#: ../includes/networking.php:253
+#: ../includes/networking.php:259
 #, php-format
 msgid "DHCP configuration for %s enabled"
 msgstr "%s 에 대한 DHCP 구성 사용"
 
-#: ../includes/networking.php:260
+#: ../includes/networking.php:266
 #, php-format
 msgid "DHCP configuration for %s added"
 msgstr "%s 에 대한 DHCP 구성 추가"
 
-#: ../includes/networking.php:266
+#: ../includes/networking.php:272
 #, php-format
 msgid "DHCP configuration for %s updated"
 msgstr "%s 에 대한 DHCP 구성 업데이트"
 
-#: ../includes/networking.php:272
+#: ../includes/networking.php:278
 #, php-format
 msgid "No default DHCP configuration exists for the %s interface"
 msgstr "%s 인터페이스에 대한 기본 DHCP 구성이 없습니다."
 
-#: ../includes/networking.php:273
+#: ../includes/networking.php:279
 #, php-format
 msgid "Configure a static IP and DHCP for this interface in DHCP Server settings"
 msgstr "DHCP 서버 설정에서 이 인터페이스에 대한 고정 IP 및 DHCP를 구성합니다."
 
-#: ../includes/networking.php:307
+#: ../includes/networking.php:313
 #, php-format
 msgid "DHCP configuration for %s removed"
 msgstr ""
 
-#: ../includes/networking.php:309
+#: ../includes/networking.php:315
 #, php-format
 msgid "Failed to remove DHCP configuration for %s"
 msgstr ""
 
-#: ../includes/networking.php:333
+#: ../includes/networking.php:339
 #, php-format
 msgid "Dnsmasq configuration for %s added"
 msgstr ""
 
-#: ../includes/networking.php:352
+#: ../includes/networking.php:358
 #, php-format
 msgid "Dnsmasq configuration for %s removed"
 msgstr ""
 
-#: ../includes/networking.php:354
+#: ../includes/networking.php:360
 #, php-format
 msgid "Failed to remove dnsmasq configuration for %s"
 msgstr ""
