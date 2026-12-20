@@ -3339,6 +3339,26 @@ msgstr "Güncellenmiş bir <code>wg-quick</code> hata ayıklama günlüğü gör
 msgid "Enable peer"
 msgstr "Eşi etkinleştir"
 
+#: ../templates/wg/peers.php:33
+msgid "Use a pre-shared key"
+msgstr "Ön paylaşımlı anahtar kullan"
+
+#: ../templates/wg/peers.php:36
+msgid "Adds a 256-bit symmetric key to both sides of the tunnel for post-quantum resistance."
+msgstr "Kuantum sonrası dayanıklılık için tünelin her iki tarafına 256 bit simetrik bir anahtar ekler."
+
+#: ../templates/wg/peers.php:37
+msgid "Transfer the peer configuration to your device over a trusted connection."
+msgstr "Eş yapılandırmasını cihazınıza güvenilir bir bağlantı üzerinden aktarın."
+
+#: ../templates/wg/peers.php:41
+msgid "Generated on save"
+msgstr "Kaydederken oluşturulur"
+
+#: ../templates/wg/peers.php:42
+msgid "Generate a new pre-shared key"
+msgstr "Yeni ön paylaşımlı anahtar oluştur"
+
 #: ../templates/wg/peers.php:13
 msgid "Enable this option to encrypt traffic by creating a tunnel between RaspAP and this peer."
 msgstr "RaspAP ile bu eş arasında bir tünel oluşturarak trafiği şifrelemek için bu seçeneği etkinleştirin."

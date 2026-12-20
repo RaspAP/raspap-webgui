@@ -21,8 +21,26 @@
         </div>
         <div class="input-group col-md-12">
           <input type="text" class="form-control" name="wg-peer" id="wg-peerpubkey" value="<?php echo htmlspecialchars($wg_peerpubkey, ENT_QUOTES); ?>" />
-          <button class="btn btn-light rounded-end wg-keygen"><i class="fa-solid fa-wand-magic-sparkles"></i></button>
+          <button type="button" class="btn btn-light rounded-end wg-keygen"><i class="fa-solid fa-wand-magic-sparkles"></i></button>
           <span id="wg-peer-pubkey-status" class="input-group-addon check-hidden ms-2 mt-1"><i class="fas fa-check"></i></span>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-sm-12 mt-3">
+          <div class="form-check form-switch">
+            <input class="form-check-input" id="wg-pskenabled" type="checkbox" name="wg_pskenabled" value="1" <?php echo $wg_pskenabled ? ' checked="checked"' : "" ?> aria-describedby="wg-psk-description">
+            <label class="form-check-label" for="wg-pskenabled"><?php echo _("Use a pre-shared key") ?></label>
+          </div>
+          <p id="wg-psk-description" class="mb-0">
+            <small><?php echo _("Adds a 256-bit symmetric key to both sides of the tunnel for post-quantum resistance.") ?></small>
+            <small><?php echo _("Transfer the peer configuration to your device over a trusted connection.") ?></small>
+          </p>
+        </div>
+        <div id="wg-psk-options" class="input-group col-md-12 mt-2"<?php echo $wg_pskenabled ? '' : ' style="display:none"' ?>>
+          <input type="text" class="form-control" id="wg-psk" value="<?php echo htmlspecialchars($wg_pskenabled ? $wg_psk : '', ENT_QUOTES); ?>" placeholder="<?php echo _("Generated on save"); ?>" readonly />
+          <button type="button" class="btn btn-light rounded-end wg-pskgen" title="<?php echo _("Generate a new pre-shared key"); ?>"><i class="fa-solid fa-wand-magic-sparkles"></i></button>
+          <span id="wg-psk-status" class="input-group-addon check-hidden ms-2 mt-1"><i class="fas fa-check"></i></span>
         </div>
       </div>
 

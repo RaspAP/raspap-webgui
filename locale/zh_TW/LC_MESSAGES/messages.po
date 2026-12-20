@@ -3336,6 +3336,26 @@ msgstr ""
 msgid "Enable peer"
 msgstr ""
 
+#: ../templates/wg/peers.php:33
+msgid "Use a pre-shared key"
+msgstr "使用預先共用金鑰"
+
+#: ../templates/wg/peers.php:36
+msgid "Adds a 256-bit symmetric key to both sides of the tunnel for post-quantum resistance."
+msgstr "在通道兩端加入 256 位元對稱金鑰，以抵禦量子運算攻擊。"
+
+#: ../templates/wg/peers.php:37
+msgid "Transfer the peer configuration to your device over a trusted connection."
+msgstr "請透過可信任的連線將對等端設定傳送到您的裝置。"
+
+#: ../templates/wg/peers.php:41
+msgid "Generated on save"
+msgstr "儲存時產生"
+
+#: ../templates/wg/peers.php:42
+msgid "Generate a new pre-shared key"
+msgstr "產生新的預先共用金鑰"
+
 #: ../templates/wg/peers.php:13
 msgid "Enable this option to encrypt traffic by creating a tunnel between RaspAP and this peer."
 msgstr ""

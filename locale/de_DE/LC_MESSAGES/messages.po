@@ -3339,6 +3339,26 @@ msgstr "Aktivieren Sie diese Option, um ein aktualisiertes Debug-Protokoll <code
 msgid "Enable peer"
 msgstr "Peer freischalten"
 
+#: ../templates/wg/peers.php:33
+msgid "Use a pre-shared key"
+msgstr "Vorgeteilten Schlüssel verwenden"
+
+#: ../templates/wg/peers.php:36
+msgid "Adds a 256-bit symmetric key to both sides of the tunnel for post-quantum resistance."
+msgstr "Fügt beiden Seiten des Tunnels einen symmetrischen 256-Bit-Schlüssel für Post-Quanten-Sicherheit hinzu."
+
+#: ../templates/wg/peers.php:37
+msgid "Transfer the peer configuration to your device over a trusted connection."
+msgstr "Übertragen Sie die Peer-Konfiguration über eine vertrauenswürdige Verbindung auf Ihr Gerät."
+
+#: ../templates/wg/peers.php:41
+msgid "Generated on save"
+msgstr "Wird beim Speichern erzeugt"
+
+#: ../templates/wg/peers.php:42
+msgid "Generate a new pre-shared key"
+msgstr "Neuen vorgeteilten Schlüssel erzeugen"
+
 #: ../templates/wg/peers.php:13
 msgid "Enable this option to encrypt traffic by creating a tunnel between RaspAP and this peer."
 msgstr "Aktivieren Sie diese Option, um den Datenverkehr zu verschlüsseln, indem Sie einen Tunnel zwischen RaspAP und dieser Gegenstelle erstellen."

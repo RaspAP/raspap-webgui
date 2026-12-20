@@ -3336,6 +3336,26 @@ msgstr "업데이트된 <code>wg-quick</code> 디버그 로그를 표시하려�
 msgid "Enable peer"
 msgstr "피어 사용"
 
+#: ../templates/wg/peers.php:33
+msgid "Use a pre-shared key"
+msgstr "사전 공유 키 사용"
+
+#: ../templates/wg/peers.php:36
+msgid "Adds a 256-bit symmetric key to both sides of the tunnel for post-quantum resistance."
+msgstr "양자 내성을 위해 터널 양쪽에 256비트 대칭 키를 추가합니다."
+
+#: ../templates/wg/peers.php:37
+msgid "Transfer the peer configuration to your device over a trusted connection."
+msgstr "신뢰할 수 있는 연결을 통해 피어 구성을 기기로 전송하세요."
+
+#: ../templates/wg/peers.php:41
+msgid "Generated on save"
+msgstr "저장 시 생성됨"
+
+#: ../templates/wg/peers.php:42
+msgid "Generate a new pre-shared key"
+msgstr "새 사전 공유 키 생성"
+
 #: ../templates/wg/peers.php:13
 msgid "Enable this option to encrypt traffic by creating a tunnel between RaspAP and this peer."
 msgstr "이 옵션을 활성화하면 RaspAP와 이 피어 사이에 터널을 생성하여 트래픽을 암호화할 수 있습니다."

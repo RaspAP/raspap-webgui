@@ -3345,6 +3345,26 @@ msgstr "Povolením této možnosti zobrazíte aktualizovaný protokol ladění <
 msgid "Enable peer"
 msgstr "Povolit vzájemné porovnávání"
 
+#: ../templates/wg/peers.php:33
+msgid "Use a pre-shared key"
+msgstr "Použít předsdílený klíč"
+
+#: ../templates/wg/peers.php:36
+msgid "Adds a 256-bit symmetric key to both sides of the tunnel for post-quantum resistance."
+msgstr "Přidá na obě strany tunelu 256bitový symetrický klíč pro postkvantovou odolnost."
+
+#: ../templates/wg/peers.php:37
+msgid "Transfer the peer configuration to your device over a trusted connection."
+msgstr "Konfiguraci partnera přeneste do svého zařízení přes důvěryhodné připojení."
+
+#: ../templates/wg/peers.php:41
+msgid "Generated on save"
+msgstr "Vygeneruje se při uložení"
+
+#: ../templates/wg/peers.php:42
+msgid "Generate a new pre-shared key"
+msgstr "Vygenerovat nový předsdílený klíč"
+
 #: ../templates/wg/peers.php:13
 msgid "Enable this option to encrypt traffic by creating a tunnel between RaspAP and this peer."
 msgstr "Povolením této možnosti šifrujete přenosy vytvořením tunelu mezi RaspAP a tímto partnerem."

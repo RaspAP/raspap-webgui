@@ -3342,6 +3342,26 @@ msgstr ""
 msgid "Enable peer"
 msgstr ""
 
+#: ../templates/wg/peers.php:33
+msgid "Use a pre-shared key"
+msgstr "Folosiți o cheie pre-partajată"
+
+#: ../templates/wg/peers.php:36
+msgid "Adds a 256-bit symmetric key to both sides of the tunnel for post-quantum resistance."
+msgstr "Adaugă o cheie simetrică de 256 de biți la ambele capete ale tunelului pentru rezistență post-cuantică."
+
+#: ../templates/wg/peers.php:37
+msgid "Transfer the peer configuration to your device over a trusted connection."
+msgstr "Transferați configurația peer-ului pe dispozitivul dvs. printr-o conexiune de încredere."
+
+#: ../templates/wg/peers.php:41
+msgid "Generated on save"
+msgstr "Generată la salvare"
+
+#: ../templates/wg/peers.php:42
+msgid "Generate a new pre-shared key"
+msgstr "Generați o cheie pre-partajată nouă"
+
 #: ../templates/wg/peers.php:13
 msgid "Enable this option to encrypt traffic by creating a tunnel between RaspAP and this peer."
 msgstr ""

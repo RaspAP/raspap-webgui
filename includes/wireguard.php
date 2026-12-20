@@ -95,6 +95,8 @@ function DisplayWireGuardConfig()
     if (sizeof($conf) >0) {
         $wg_penabled = true;
     }
+    $wg_psk = exec('sudo cat '. RASPI_WIREGUARD_PATH .'wg-psk.key 2>/dev/null');
+    $wg_pskenabled = ($conf['PresharedKey'] ?? '') !== '';
 
     // fetch service status
     exec('ip link show wg0 2>/dev/null', $wgstatus, $wg_return);
@@ -151,6 +153,8 @@ function DisplayWireGuardConfig()
             "wg_pendpoint",
             "wg_pallowedips",
             "wg_pkeepalive",
+            "wg_psk",
+            "wg_pskenabled",
             "configs",
             "conf_default",
             "log"
@@ -376,8 +380,7 @@ function SaveWireGuardConfig($status)
         }
     }
     foreach (['wg-peer', 'wg-server'] as $field) {
-        if (isset($_POST[$field]) && $_POST[$field] !== '' &&
-            !preg_match('/^[A-Za-z0-9+\/]{42}[AEIMQUYcgkosw048]=$/D', $_POST[$field])) {
+        if (isset($_POST[$field]) && $_POST[$field] !== '' && !isWireGuardKey($_POST[$field])) {
             $status->addMessage('Invalid value for public key', 'danger');
             $good_input = false;
         }
@@ -441,8 +444,22 @@ function SaveWireGuardConfig($status)
         }
     }
 
+    // Pre-shared key, written to both sides of the tunnel
+    $wg_psk = '';
+    $wg_pskenabled = ($_POST['wg_penabled'] ?? '') == 1 && ($_POST['wg_pskenabled'] ?? '') == 1;
+    if ($good_input && $wg_pskenabled) {
+        $wg_psk = getWireGuardPsk();
+        if ($wg_psk === '') {
+            $status->addMessage('Unable to generate a pre-shared key', 'danger');
+            $good_input = false;
+        }
+    }
+
     // Save settings
     if ($good_input) {
+        // /tmp/wgdata holds private keys and the pre-shared key
+        $umask = umask(077);
+        @unlink('/tmp/wgdata');
         // server (wg0.conf)
         if ($_POST['wgSrvEnable'] == 1) {
             // fetch server private key from filesytem
@@ -459,6 +476,9 @@ function SaveWireGuardConfig($status)
             $config[] = '';
             $config[] = '[Peer]';
             $config[] = 'PublicKey = '.$_POST['wg-peer'];
+            if ($wg_psk !== '') {
+                $config[] = 'PresharedKey = '.$wg_psk;
+            }
             $config[] = 'AllowedIPs = '.$_POST['wg_pallowedips'];
             if ($_POST['wg_pkeepalive'] !== '') {
                 $config[] = 'PersistentKeepalive = '.trim($_POST['wg_pkeepalive']);
@@ -486,6 +506,9 @@ function SaveWireGuardConfig($status)
             $config[] = '';
             $config[] = '[Peer]';
             $config[] = 'PublicKey = '.$_POST['wg-server'];
+            if ($wg_psk !== '') {
+                $config[] = 'PresharedKey = '.$wg_psk;
+            }
             $config[] = 'AllowedIPs = '.$_POST['wg_pallowedips'];
             $config[] = 'Endpoint = '.$_POST['wg_pendpoint'];
             if ($_POST['wg_pkeepalive'] !== '') {
@@ -501,6 +524,11 @@ function SaveWireGuardConfig($status)
             system('sudo rm '. RASPI_WIREGUARD_PATH .'wg-peer-public.key', $return);
             system('sudo rm '. RASPI_WIREGUARD_PATH.'client.conf', $return);
         }
+        if (!$wg_pskenabled) {
+            exec('sudo rm '. RASPI_WIREGUARD_PATH .'wg-psk.key 2>/dev/null');
+        }
+        @unlink('/tmp/wgdata');
+        umask($umask);
 
         foreach ($return as $line) {
             $status->addMessage($line, 'info');
@@ -511,6 +539,41 @@ function SaveWireGuardConfig($status)
             $status->addMessage('WireGuard configuration failed to be updated', 'danger');
         }
     }
+}
+
+/**
+ * Returns the WireGuard pre-shared key, generating one if none exists
+ *
+ * @return string the base64 key, or an empty string on failure
+ */
+function getWireGuardPsk()
+{
+    $keyfile = RASPI_WIREGUARD_PATH .'wg-psk.key';
+    $psk = trim((string)exec('sudo cat '. $keyfile .' 2>/dev/null'));
+    if (!isWireGuardKey($psk)) {
+        $psk_tmp = '/tmp/wg-psk.key';
+        $umask = umask(077);
+        exec('wg genpsk > '. $psk_tmp, $return, $rc);
+        umask($umask);
+        $psk = ($rc === 0) ? trim((string)file_get_contents($psk_tmp)) : '';
+        exec('sudo mv '. $psk_tmp .' '. $keyfile, $return, $rc);
+        if ($rc !== 0) {
+            @unlink($psk_tmp);
+            $psk = '';
+        }
+    }
+    return isWireGuardKey($psk) ? $psk : '';
+}
+
+/**
+ * Tells whether a value is a base64 encoded 32 byte WireGuard key
+ *
+ * @param  string $value
+ * @return boolean
+ */
+function isWireGuardKey($value)
+{
+    return (bool)preg_match('/^[A-Za-z0-9+\/]{42}[AEIMQUYcgkosw048]=$/D', $value);
 }
 
 /**

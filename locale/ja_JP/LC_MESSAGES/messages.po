@@ -3336,6 +3336,26 @@ msgstr "更新された<code>wg-quick</code>デバッグログを表示するた
 msgid "Enable peer"
 msgstr "ピアを有効にする"
 
+#: ../templates/wg/peers.php:33
+msgid "Use a pre-shared key"
+msgstr "事前共有鍵を使用する"
+
+#: ../templates/wg/peers.php:36
+msgid "Adds a 256-bit symmetric key to both sides of the tunnel for post-quantum resistance."
+msgstr "トンネルの両側に256ビットの対称鍵を追加し、耐量子性を高めます。"
+
+#: ../templates/wg/peers.php:37
+msgid "Transfer the peer configuration to your device over a trusted connection."
+msgstr "ピアの設定は、信頼できる接続を介してデバイスに転送してください。"
+
+#: ../templates/wg/peers.php:41
+msgid "Generated on save"
+msgstr "保存時に生成"
+
+#: ../templates/wg/peers.php:42
+msgid "Generate a new pre-shared key"
+msgstr "新しい事前共有鍵を生成"
+
 #: ../templates/wg/peers.php:13
 msgid "Enable this option to encrypt traffic by creating a tunnel between RaspAP and this peer."
 msgstr "このオプションを有効にすると、ラズパップとこのピアとの間にトンネルが作成され、トラフィックが暗号化されます。"

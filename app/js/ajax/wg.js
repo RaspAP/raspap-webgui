@@ -36,8 +36,24 @@ export function initWireGuard_ajax() {
         var csrfToken = getCSRFToken();
         $.post('ajax/networking/get_wgkey.php',{'entity':entity_pub.attr('name'), 'csrf_token': csrfToken},function(data){
             var jsonData = JSON.parse(data);
+            if (!jsonData.pubkey) {
+                return;
+            }
             entity_pub.val(jsonData.pubkey);
             $('#' + updated).removeClass('check-hidden').addClass('check-updated').delay(500).animate({ opacity: 1 }, 700);
+        });
+    });
+
+    // Handler for the WireGuard generate pre-shared key button
+    $('.wg-pskgen').click(function(){
+        var csrfToken = getCSRFToken();
+        $.post('ajax/networking/get_wgkey.php',{'entity':'wg-psk', 'csrf_token': csrfToken},function(data){
+            var jsonData = JSON.parse(data);
+            if (!jsonData.psk) {
+                return;
+            }
+            $('#wg-psk').val(jsonData.psk);
+            $('#wg-psk-status').removeClass('check-hidden').addClass('check-updated').delay(500).animate({ opacity: 1 }, 700);
         });
     });
 
