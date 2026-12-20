@@ -158,63 +158,63 @@ msgstr "Sinyal gücü"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:47
 msgid "Mon"
-msgstr ""
+msgstr "Pzt"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:48
 msgid "Tue"
-msgstr ""
+msgstr "Sal"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:49
 msgid "Wed"
-msgstr ""
+msgstr "Çar"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:50
 msgid "Thu"
-msgstr ""
+msgstr "Per"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:51
 msgid "Fri"
-msgstr ""
+msgstr "Cum"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:52
 msgid "Sat"
-msgstr ""
+msgstr "Cmt"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:53
 msgid "Sun"
-msgstr ""
+msgstr "Paz"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:72
 msgid "Enter the off and on times of the hotspot schedule as HH:MM"
-msgstr ""
+msgstr "Etkin nokta zamanlamasının kapanma ve açılma saatlerini HH:MM biçiminde girin"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:76
 msgid "The off and on times of the hotspot schedule must be different"
-msgstr ""
+msgstr "Etkin nokta zamanlamasının kapanma ve açılma saatleri farklı olmalıdır"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:81
 msgid "Invalid day in the hotspot schedule"
-msgstr ""
+msgstr "Etkin nokta zamanlamasında geçersiz gün"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:86
 msgid "Select at least one day for the hotspot schedule"
-msgstr ""
+msgstr "Etkin nokta zamanlaması için en az bir gün seçin"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:155
 msgid "Unable to save the hotspot schedule"
-msgstr ""
+msgstr "Etkin nokta zamanlaması kaydedilemedi"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:160
 msgid "Unable to apply the hotspot schedule"
-msgstr ""
+msgstr "Etkin nokta zamanlaması uygulanamadı"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:164
 msgid "Hotspot schedule saved"
-msgstr ""
+msgstr "Etkin nokta zamanlaması kaydedildi"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:166
 msgid "Hotspot schedule turned off"
-msgstr ""
+msgstr "Etkin nokta zamanlaması kapatıldı"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotService.php:111
 msgid "WPA and WPA2"
@@ -2011,7 +2011,7 @@ msgstr "Güvenlik"
 
 #: ../templates/hostapd.php:55 ../templates/hostapd/schedule.php:3
 msgid "Schedule"
-msgstr ""
+msgstr "Zamanlama"
 
 #: ../templates/hostapd.php:75
 msgid "Information provided by hostapd"
@@ -3114,32 +3114,32 @@ msgstr "Bu QR kodunu doğrudan tarayın veya %s %skullanıcılarınız için bir
 
 #: ../templates/hostapd/schedule.php:9
 msgid "Turn the hotspot off on a schedule"
-msgstr ""
+msgstr "Etkin noktayı bir zamanlamaya göre kapat"
 
 #: ../templates/hostapd/schedule.php:12
 #, php-format
 msgid "Device time: %s (%s)"
-msgstr ""
+msgstr "Cihaz saati: %s (%s)"
 
 #: ../templates/hostapd/schedule.php:13
 msgid "The hotspot turns off at the off time on the selected days and turns on again at the on time. If the on time is earlier than the off time, the hotspot turns on the next day. The times are in the time zone of this device."
-msgstr ""
+msgstr "Etkin nokta, seçilen günlerde kapanma saatinde kapanır ve açılma saatinde yeniden açılır. Açılma saati kapanma saatinden önceyse etkin nokta ertesi gün açılır. Saatler bu cihazın saat dilimindedir."
 
 #: ../templates/hostapd/schedule.php:14
 msgid "The schedule applies when you save it: if the current time is in an off period, the hotspot turns off at once."
-msgstr ""
+msgstr "Zamanlama, kaydettiğinizde uygulanır: geçerli saat bir kapalı döneme denk geliyorsa etkin nokta hemen kapanır."
 
 #: ../templates/hostapd/schedule.php:20
 msgid "Off at"
-msgstr ""
+msgstr "Kapanma saati"
 
 #: ../templates/hostapd/schedule.php:24
 msgid "On at"
-msgstr ""
+msgstr "Açılma saati"
 
 #: ../templates/hostapd/schedule.php:30
 msgid "Days"
-msgstr ""
+msgstr "Günler"
 
 #: ../templates/hostapd/advanced.php:9
 msgid "Bridged AP mode"

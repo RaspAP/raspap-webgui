@@ -157,63 +157,63 @@ msgstr "신호 강도"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:47
 msgid "Mon"
-msgstr ""
+msgstr "월"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:48
 msgid "Tue"
-msgstr ""
+msgstr "화"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:49
 msgid "Wed"
-msgstr ""
+msgstr "수"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:50
 msgid "Thu"
-msgstr ""
+msgstr "목"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:51
 msgid "Fri"
-msgstr ""
+msgstr "금"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:52
 msgid "Sat"
-msgstr ""
+msgstr "토"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:53
 msgid "Sun"
-msgstr ""
+msgstr "일"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:72
 msgid "Enter the off and on times of the hotspot schedule as HH:MM"
-msgstr ""
+msgstr "핫스팟 일정의 끄기 시간과 켜기 시간을 HH:MM 형식으로 입력하세요"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:76
 msgid "The off and on times of the hotspot schedule must be different"
-msgstr ""
+msgstr "핫스팟 일정의 끄기 시간과 켜기 시간은 서로 달라야 합니다"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:81
 msgid "Invalid day in the hotspot schedule"
-msgstr ""
+msgstr "핫스팟 일정에 잘못된 요일이 있습니다"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:86
 msgid "Select at least one day for the hotspot schedule"
-msgstr ""
+msgstr "핫스팟 일정에 요일을 하나 이상 선택하세요"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:155
 msgid "Unable to save the hotspot schedule"
-msgstr ""
+msgstr "핫스팟 일정을 저장할 수 없습니다"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:160
 msgid "Unable to apply the hotspot schedule"
-msgstr ""
+msgstr "핫스팟 일정을 적용할 수 없습니다"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:164
 msgid "Hotspot schedule saved"
-msgstr ""
+msgstr "핫스팟 일정이 저장되었습니다"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotSchedule.php:166
 msgid "Hotspot schedule turned off"
-msgstr ""
+msgstr "핫스팟 일정이 꺼졌습니다"
 
 #: ../src/RaspAP/Networking/Hotspot/HotspotService.php:111
 msgid "WPA and WPA2"
@@ -2008,7 +2008,7 @@ msgstr "보안"
 
 #: ../templates/hostapd.php:55 ../templates/hostapd/schedule.php:3
 msgid "Schedule"
-msgstr ""
+msgstr "일정"
 
 #: ../templates/hostapd.php:75
 msgid "Information provided by hostapd"
@@ -3111,32 +3111,32 @@ msgstr "이 QR 코드를 직접 스캔하거나 %s %s사용자를 위한 표지�
 
 #: ../templates/hostapd/schedule.php:9
 msgid "Turn the hotspot off on a schedule"
-msgstr ""
+msgstr "일정에 따라 핫스팟 끄기"
 
 #: ../templates/hostapd/schedule.php:12
 #, php-format
 msgid "Device time: %s (%s)"
-msgstr ""
+msgstr "장치 시간: %s (%s)"
 
 #: ../templates/hostapd/schedule.php:13
 msgid "The hotspot turns off at the off time on the selected days and turns on again at the on time. If the on time is earlier than the off time, the hotspot turns on the next day. The times are in the time zone of this device."
-msgstr ""
+msgstr "선택한 요일의 끄기 시간에 핫스팟이 꺼지고 켜기 시간에 다시 켜집니다. 켜기 시간이 끄기 시간보다 이르면 핫스팟은 다음 날 켜집니다. 시간은 이 장치의 시간대를 따릅니다."
 
 #: ../templates/hostapd/schedule.php:14
 msgid "The schedule applies when you save it: if the current time is in an off period, the hotspot turns off at once."
-msgstr ""
+msgstr "일정은 저장 즉시 적용됩니다. 현재 시간이 꺼짐 기간에 해당하면 핫스팟이 즉시 꺼집니다."
 
 #: ../templates/hostapd/schedule.php:20
 msgid "Off at"
-msgstr ""
+msgstr "끄기 시간"
 
 #: ../templates/hostapd/schedule.php:24
 msgid "On at"
-msgstr ""
+msgstr "켜기 시간"
 
 #: ../templates/hostapd/schedule.php:30
 msgid "Days"
-msgstr ""
+msgstr "요일"
 
 #: ../templates/hostapd/advanced.php:9
 msgid "Bridged AP mode"
