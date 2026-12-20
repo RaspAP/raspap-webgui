@@ -114,10 +114,8 @@
                 <label for="code"><?php echo _("Local public key"); ?></label>
                 <div class="input-group col-md-12 mb-3">
                   <input type="text" class="form-control" name="wg-server" id="wg-srvpubkey" value="<?php echo htmlspecialchars($wg_srvpubkey, ENT_QUOTES); ?>" />
-                  <div class="input-group-append">
-                    <button class="btn btn-outline-secondary rounded-end wg-keygen" type="button"><i class="fas fa-magic"></i></button>
-                    <span id="wg-server-pubkey-status" class="input-group-addon check-hidden ms-2 mt-1"><i class="fas fa-check"></i></span>
-                  </div>
+                  <button type="button" class="btn btn-light rounded-end wg-keygen"><i class="fa-solid fa-wand-magic-sparkles"></i></button>
+                  <span id="wg-server-pubkey-status" class="input-group-addon check-hidden ms-2 mt-1"><i class="fas fa-check"></i></span>
                 </div>
               </div>
 

@@ -3345,6 +3345,26 @@ msgstr "Включите эту опцию, чтобы отобразить об
 msgid "Enable peer"
 msgstr "Включить одноранговую сеть"
 
+#: ../templates/wg/peers.php:33
+msgid "Use a pre-shared key"
+msgstr "Использовать предварительный ключ"
+
+#: ../templates/wg/peers.php:36
+msgid "Adds a 256-bit symmetric key to both sides of the tunnel for post-quantum resistance."
+msgstr "Добавляет 256-битный симметричный ключ на обе стороны туннеля для постквантовой стойкости."
+
+#: ../templates/wg/peers.php:37
+msgid "Transfer the peer configuration to your device over a trusted connection."
+msgstr "Перенесите конфигурацию пира на ваше устройство по доверенному соединению."
+
+#: ../templates/wg/peers.php:41
+msgid "Generated on save"
+msgstr "Создаётся при сохранении"
+
+#: ../templates/wg/peers.php:42
+msgid "Generate a new pre-shared key"
+msgstr "Создать новый предварительный ключ"
+
 #: ../templates/wg/peers.php:13
 msgid "Enable this option to encrypt traffic by creating a tunnel between RaspAP and this peer."
 msgstr "Включите эту опцию для шифрования трафика путем создания туннеля между RaspAP и этим аналогом."

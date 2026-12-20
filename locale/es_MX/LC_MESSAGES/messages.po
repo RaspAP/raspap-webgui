@@ -3339,6 +3339,26 @@ msgstr "Active esta opción para mostrar un registro de depuración actualizado 
 msgid "Enable peer"
 msgstr "Activar par"
 
+#: ../templates/wg/peers.php:33
+msgid "Use a pre-shared key"
+msgstr "Usar una clave precompartida"
+
+#: ../templates/wg/peers.php:36
+msgid "Adds a 256-bit symmetric key to both sides of the tunnel for post-quantum resistance."
+msgstr "Añade una clave simétrica de 256 bits a ambos extremos del túnel para resistencia poscuántica."
+
+#: ../templates/wg/peers.php:37
+msgid "Transfer the peer configuration to your device over a trusted connection."
+msgstr "Transfiera la configuración del par a su dispositivo mediante una conexión de confianza."
+
+#: ../templates/wg/peers.php:41
+msgid "Generated on save"
+msgstr "Se genera al guardar"
+
+#: ../templates/wg/peers.php:42
+msgid "Generate a new pre-shared key"
+msgstr "Generar una nueva clave precompartida"
+
 #: ../templates/wg/peers.php:13
 msgid "Enable this option to encrypt traffic by creating a tunnel between RaspAP and this peer."
 msgstr "Habilite esta opción para encriptar el tráfico creando un túnel entre RaspAP y este peer."

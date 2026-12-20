@@ -3336,6 +3336,26 @@ msgstr "Bật tùy chọn này để hiển thị nhật ký gỡ lỗi <code>wg
 msgid "Enable peer"
 msgstr "Bật chế độ ngang hàng"
 
+#: ../templates/wg/peers.php:33
+msgid "Use a pre-shared key"
+msgstr "Sử dụng khóa được chia sẻ trước"
+
+#: ../templates/wg/peers.php:36
+msgid "Adds a 256-bit symmetric key to both sides of the tunnel for post-quantum resistance."
+msgstr "Thêm khóa đối xứng 256 bit cho cả hai đầu đường hầm để chống lại máy tính lượng tử."
+
+#: ../templates/wg/peers.php:37
+msgid "Transfer the peer configuration to your device over a trusted connection."
+msgstr "Chuyển cấu hình của thiết bị ngang hàng sang thiết bị của bạn qua kết nối đáng tin cậy."
+
+#: ../templates/wg/peers.php:41
+msgid "Generated on save"
+msgstr "Được tạo khi lưu"
+
+#: ../templates/wg/peers.php:42
+msgid "Generate a new pre-shared key"
+msgstr "Tạo khóa được chia sẻ trước mới"
+
 #: ../templates/wg/peers.php:13
 msgid "Enable this option to encrypt traffic by creating a tunnel between RaspAP and this peer."
 msgstr "Bật tùy chọn này để mã hóa lưu lượng truy cập bằng cách tạo một đường hầm giữa RaspAP và thiết bị đối tác này."

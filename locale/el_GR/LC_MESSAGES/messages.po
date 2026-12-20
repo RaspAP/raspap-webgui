@@ -3339,6 +3339,26 @@ msgstr ""
 msgid "Enable peer"
 msgstr ""
 
+#: ../templates/wg/peers.php:33
+msgid "Use a pre-shared key"
+msgstr "Χρήση προ-μοιρασμένου κλειδιού"
+
+#: ../templates/wg/peers.php:36
+msgid "Adds a 256-bit symmetric key to both sides of the tunnel for post-quantum resistance."
+msgstr "Προσθέτει ένα συμμετρικό κλειδί 256 bit και στις δύο πλευρές της σήραγγας για μετα-κβαντική ανθεκτικότητα."
+
+#: ../templates/wg/peers.php:37
+msgid "Transfer the peer configuration to your device over a trusted connection."
+msgstr "Μεταφέρετε τις ρυθμίσεις του ομότιμου στη συσκευή σας μέσω αξιόπιστης σύνδεσης."
+
+#: ../templates/wg/peers.php:41
+msgid "Generated on save"
+msgstr "Δημιουργείται κατά την αποθήκευση"
+
+#: ../templates/wg/peers.php:42
+msgid "Generate a new pre-shared key"
+msgstr "Δημιουργία νέου προ-μοιρασμένου κλειδιού"
+
 #: ../templates/wg/peers.php:13
 msgid "Enable this option to encrypt traffic by creating a tunnel between RaspAP and this peer."
 msgstr ""

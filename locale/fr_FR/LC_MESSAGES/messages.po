@@ -3339,6 +3339,26 @@ msgstr "Activez cette option pour afficher une mise à jour du journal de débog
 msgid "Enable peer"
 msgstr "Activer le pair"
 
+#: ../templates/wg/peers.php:33
+msgid "Use a pre-shared key"
+msgstr "Utiliser une clé pré-partagée"
+
+#: ../templates/wg/peers.php:36
+msgid "Adds a 256-bit symmetric key to both sides of the tunnel for post-quantum resistance."
+msgstr "Ajoute une clé symétrique de 256 bits aux deux extrémités du tunnel pour une résistance post-quantique."
+
+#: ../templates/wg/peers.php:37
+msgid "Transfer the peer configuration to your device over a trusted connection."
+msgstr "Transférez la configuration du pair vers votre appareil via une connexion de confiance."
+
+#: ../templates/wg/peers.php:41
+msgid "Generated on save"
+msgstr "Générée à l'enregistrement"
+
+#: ../templates/wg/peers.php:42
+msgid "Generate a new pre-shared key"
+msgstr "Générer une nouvelle clé pré-partagée"
+
 #: ../templates/wg/peers.php:13
 msgid "Enable this option to encrypt traffic by creating a tunnel between RaspAP and this peer."
 msgstr "Activez cette option pour crypter le trafic en créant un tunnel entre RaspAP et ce pair."

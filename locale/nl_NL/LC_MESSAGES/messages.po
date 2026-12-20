@@ -3339,6 +3339,26 @@ msgstr "Schakel deze optie in om een bijgewerkt <code>wg-quick</code> debug-logb
 msgid "Enable peer"
 msgstr "Peer inschakelen"
 
+#: ../templates/wg/peers.php:33
+msgid "Use a pre-shared key"
+msgstr "Vooraf gedeelde sleutel gebruiken"
+
+#: ../templates/wg/peers.php:36
+msgid "Adds a 256-bit symmetric key to both sides of the tunnel for post-quantum resistance."
+msgstr "Voegt aan beide kanten van de tunnel een symmetrische sleutel van 256 bits toe voor post-kwantumbestendigheid."
+
+#: ../templates/wg/peers.php:37
+msgid "Transfer the peer configuration to your device over a trusted connection."
+msgstr "Zet de peerconfiguratie via een vertrouwde verbinding over naar uw apparaat."
+
+#: ../templates/wg/peers.php:41
+msgid "Generated on save"
+msgstr "Wordt bij opslaan aangemaakt"
+
+#: ../templates/wg/peers.php:42
+msgid "Generate a new pre-shared key"
+msgstr "Nieuwe vooraf gedeelde sleutel genereren"
+
 #: ../templates/wg/peers.php:13
 msgid "Enable this option to encrypt traffic by creating a tunnel between RaspAP and this peer."
 msgstr "Schakel deze optie in om verkeer te versleutelen door een tunnel te creëren tussen RaspAP en deze peer."

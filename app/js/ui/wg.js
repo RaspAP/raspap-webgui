@@ -21,6 +21,9 @@ export function initWireGuard() {
     const togglePortalAuto = () => $('#wg-kswitch-portal-auto').toggle($('#chxwgkswitchportal').is(':checked'));
     $('#chxwgkswitchportal').on('change', togglePortalAuto);
     togglePortalAuto();
+    // show the pre-shared key only when it is in use
+    const togglePskOptions = () => $('#wg-psk-options').toggle($('#wg-pskenabled').is(':checked'));
+    $('#wg-pskenabled').on('change', togglePskOptions);
 
     $('#wg-upload,#wg-manual').on('click', function (e) {
         if (this.id == 'wg-upload') {

@@ -3339,6 +3339,26 @@ msgstr "Aktivera det här alternativet för att visa en uppdaterad felsökningsl
 msgid "Enable peer"
 msgstr "Aktivera peer"
 
+#: ../templates/wg/peers.php:33
+msgid "Use a pre-shared key"
+msgstr "Använd en förhandsdelad nyckel"
+
+#: ../templates/wg/peers.php:36
+msgid "Adds a 256-bit symmetric key to both sides of the tunnel for post-quantum resistance."
+msgstr "Lägger till en symmetrisk 256-bitarsnyckel i båda ändar av tunneln för motståndskraft mot kvantdatorer."
+
+#: ../templates/wg/peers.php:37
+msgid "Transfer the peer configuration to your device over a trusted connection."
+msgstr "Överför peer-konfigurationen till din enhet via en betrodd anslutning."
+
+#: ../templates/wg/peers.php:41
+msgid "Generated on save"
+msgstr "Skapas när du sparar"
+
+#: ../templates/wg/peers.php:42
+msgid "Generate a new pre-shared key"
+msgstr "Skapa en ny förhandsdelad nyckel"
+
 #: ../templates/wg/peers.php:13
 msgid "Enable this option to encrypt traffic by creating a tunnel between RaspAP and this peer."
 msgstr "Aktivera det här alternativet för att kryptera trafik genom att skapa en tunnel mellan RaspAP och den här motparten."

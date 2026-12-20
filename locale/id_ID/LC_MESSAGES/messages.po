@@ -3336,6 +3336,26 @@ msgstr "Aktifkan opsi ini untuk menampilkan log debug <code>wg-quick</code> yang
 msgid "Enable peer"
 msgstr "Aktifkan rekan"
 
+#: ../templates/wg/peers.php:33
+msgid "Use a pre-shared key"
+msgstr "Gunakan kunci pra-berbagi"
+
+#: ../templates/wg/peers.php:36
+msgid "Adds a 256-bit symmetric key to both sides of the tunnel for post-quantum resistance."
+msgstr "Menambahkan kunci simetris 256-bit ke kedua sisi terowongan untuk ketahanan pasca-kuantum."
+
+#: ../templates/wg/peers.php:37
+msgid "Transfer the peer configuration to your device over a trusted connection."
+msgstr "Pindahkan konfigurasi rekan ke perangkat Anda melalui koneksi tepercaya."
+
+#: ../templates/wg/peers.php:41
+msgid "Generated on save"
+msgstr "Dibuat saat disimpan"
+
+#: ../templates/wg/peers.php:42
+msgid "Generate a new pre-shared key"
+msgstr "Buat kunci pra-berbagi baru"
+
 #: ../templates/wg/peers.php:13
 msgid "Enable this option to encrypt traffic by creating a tunnel between RaspAP and this peer."
 msgstr "Aktifkan opsi ini untuk mengenkripsi lalu lintas dengan membuat terowongan antara RaspAP dan peer ini."

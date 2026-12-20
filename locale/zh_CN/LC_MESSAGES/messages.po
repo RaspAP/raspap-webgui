@@ -3336,6 +3336,26 @@ msgstr "启用此选项可显示更新的<code>wg-quick</code>调试日志。"
 msgid "Enable peer"
 msgstr "启用同行"
 
+#: ../templates/wg/peers.php:33
+msgid "Use a pre-shared key"
+msgstr "使用预共享密钥"
+
+#: ../templates/wg/peers.php:36
+msgid "Adds a 256-bit symmetric key to both sides of the tunnel for post-quantum resistance."
+msgstr "在隧道两端添加 256 位对称密钥，以抵御量子计算攻击。"
+
+#: ../templates/wg/peers.php:37
+msgid "Transfer the peer configuration to your device over a trusted connection."
+msgstr "请通过可信连接将对等端配置传输到您的设备。"
+
+#: ../templates/wg/peers.php:41
+msgid "Generated on save"
+msgstr "保存时生成"
+
+#: ../templates/wg/peers.php:42
+msgid "Generate a new pre-shared key"
+msgstr "生成新的预共享密钥"
+
 #: ../templates/wg/peers.php:13
 msgid "Enable this option to encrypt traffic by creating a tunnel between RaspAP and this peer."
 msgstr "启用该选项可在 RaspAP 和该对等设备之间创建隧道，对流量进行加密。"

@@ -3339,6 +3339,26 @@ msgstr ""
 msgid "Enable peer"
 msgstr ""
 
+#: ../templates/wg/peers.php:33
+msgid "Use a pre-shared key"
+msgstr "Brug en forhåndsdelt nøgle"
+
+#: ../templates/wg/peers.php:36
+msgid "Adds a 256-bit symmetric key to both sides of the tunnel for post-quantum resistance."
+msgstr "Tilføjer en 256-bit symmetrisk nøgle i begge ender af tunnelen for post-kvante-sikkerhed."
+
+#: ../templates/wg/peers.php:37
+msgid "Transfer the peer configuration to your device over a trusted connection."
+msgstr "Overfør peer-konfigurationen til din enhed via en betroet forbindelse."
+
+#: ../templates/wg/peers.php:41
+msgid "Generated on save"
+msgstr "Genereres, når du gemmer"
+
+#: ../templates/wg/peers.php:42
+msgid "Generate a new pre-shared key"
+msgstr "Generér en ny forhåndsdelt nøgle"
+
 #: ../templates/wg/peers.php:13
 msgid "Enable this option to encrypt traffic by creating a tunnel between RaspAP and this peer."
 msgstr ""
