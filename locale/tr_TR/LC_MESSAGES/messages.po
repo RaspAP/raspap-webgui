@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: raspap\n"
 "Report-Msgid-Bugs-To: Bill Zimmerman <billzimmerman@gmail.com>\n"
-"POT-Creation-Date: 2026-12-19 17:59+0000\n"
+"POT-Creation-Date: 2026-12-20 16:21+0000\n"
 "PO-Revision-Date: 2026-07-05 23:45\n"
 "Last-Translator: \n"
 "Language-Team: Turkish\n"
@@ -950,7 +950,7 @@ msgid "HTTP/HTTPS"
 msgstr "HTTP/HTTPS"
 
 #: ../plugins-available/Wireshark/templates/tabs/basic.php:120
-#: ../templates/wg/general.php:133
+#: ../templates/wg/general.php:131
 msgid "DNS"
 msgstr "DNS"
 
@@ -1169,7 +1169,7 @@ msgid "Token"
 msgstr "Jeton"
 
 #: ../plugins-available/Captive/templates/tabs/clientlist.php:23
-#: ../templates/networking/diagnostics.php:34 ../templates/wg/peers.php:73
+#: ../templates/networking/diagnostics.php:34 ../templates/wg/peers.php:91
 msgid "Download"
 msgstr "İndir"
 
@@ -1943,8 +1943,8 @@ msgstr "Yerel"
 
 #: ../templates/dashboard.php:54 ../templates/dashboard.php:60
 #: ../templates/dhcp/settings.php:39 ../templates/dhcp/clients.php:20
-#: ../templates/networking/general.php:13 ../templates/wg/peers.php:38
-#: ../templates/wg/general.php:129
+#: ../templates/networking/general.php:13 ../templates/wg/peers.php:56
+#: ../templates/wg/general.php:127
 msgid "IP Address"
 msgstr "IP Adresi"
 
@@ -3339,6 +3339,18 @@ msgstr "Güncellenmiş bir <code>wg-quick</code> hata ayıklama günlüğü gör
 msgid "Enable peer"
 msgstr "Eşi etkinleştir"
 
+#: ../templates/wg/peers.php:13
+msgid "Enable this option to encrypt traffic by creating a tunnel between RaspAP and this peer."
+msgstr "RaspAP ile bu eş arasında bir tünel oluşturarak trafiği şifrelemek için bu seçeneği etkinleştirin."
+
+#: ../templates/wg/peers.php:14
+msgid "This option adds <code>client.conf</code> to the WireGuard configuration."
+msgstr "Bu seçenek WireGuard yapılandırmasına <code>client.conf</code> dosyasını ekler."
+
+#: ../templates/wg/peers.php:20
+msgid "Peer public key"
+msgstr "Eş açık anahtar"
+
 #: ../templates/wg/peers.php:33
 msgid "Use a pre-shared key"
 msgstr "Ön paylaşımlı anahtar kullan"
@@ -3359,39 +3371,27 @@ msgstr "Kaydederken oluşturulur"
 msgid "Generate a new pre-shared key"
 msgstr "Yeni ön paylaşımlı anahtar oluştur"
 
-#: ../templates/wg/peers.php:13
-msgid "Enable this option to encrypt traffic by creating a tunnel between RaspAP and this peer."
-msgstr "RaspAP ile bu eş arasında bir tünel oluşturarak trafiği şifrelemek için bu seçeneği etkinleştirin."
-
-#: ../templates/wg/peers.php:14
-msgid "This option adds <code>client.conf</code> to the WireGuard configuration."
-msgstr "Bu seçenek WireGuard yapılandırmasına <code>client.conf</code> dosyasını ekler."
-
-#: ../templates/wg/peers.php:20
-msgid "Peer public key"
-msgstr "Eş açık anahtar"
-
-#: ../templates/wg/peers.php:31 ../templates/wg/general.php:125
+#: ../templates/wg/peers.php:49 ../templates/wg/general.php:123
 msgid "Local Port"
 msgstr "Yerel Liman"
 
-#: ../templates/wg/peers.php:45
+#: ../templates/wg/peers.php:63
 msgid "Endpoint address"
 msgstr "Uç nokta adresi"
 
-#: ../templates/wg/peers.php:52
+#: ../templates/wg/peers.php:70
 msgid "Allowed IPs"
 msgstr "İzin Verilen IP'ler"
 
-#: ../templates/wg/peers.php:59
+#: ../templates/wg/peers.php:77
 msgid "Persistent keepalive"
 msgstr "Kalıcı keepalive"
 
-#: ../templates/wg/peers.php:70
+#: ../templates/wg/peers.php:88
 msgid "Scan this QR code with your client to connect to this tunnel"
 msgstr "Bu tünele bağlanmak için istemcinizle bu QR kodunu tarayın"
 
-#: ../templates/wg/peers.php:71
+#: ../templates/wg/peers.php:89
 msgid "or download the <code>client.conf</code> file to your device."
 msgstr "veya <code>client.conf</code> dosyasını cihazınıza indirin."
 

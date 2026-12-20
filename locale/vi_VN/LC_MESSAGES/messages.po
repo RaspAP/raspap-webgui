@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: raspap\n"
 "Report-Msgid-Bugs-To: Bill Zimmerman <billzimmerman@gmail.com>\n"
-"POT-Creation-Date: 2026-12-19 17:59+0000\n"
+"POT-Creation-Date: 2026-12-20 16:21+0000\n"
 "PO-Revision-Date: 2026-07-05 23:45\n"
 "Last-Translator: \n"
 "Language-Team: Vietnamese\n"
@@ -949,7 +949,7 @@ msgid "HTTP/HTTPS"
 msgstr "HTTP/HTTPS"
 
 #: ../plugins-available/Wireshark/templates/tabs/basic.php:120
-#: ../templates/wg/general.php:133
+#: ../templates/wg/general.php:131
 msgid "DNS"
 msgstr "DNS"
 
@@ -1168,7 +1168,7 @@ msgid "Token"
 msgstr "Token"
 
 #: ../plugins-available/Captive/templates/tabs/clientlist.php:23
-#: ../templates/networking/diagnostics.php:34 ../templates/wg/peers.php:73
+#: ../templates/networking/diagnostics.php:34 ../templates/wg/peers.php:91
 msgid "Download"
 msgstr "Tải xuống"
 
@@ -1940,8 +1940,8 @@ msgstr "Địa phương"
 
 #: ../templates/dashboard.php:54 ../templates/dashboard.php:60
 #: ../templates/dhcp/settings.php:39 ../templates/dhcp/clients.php:20
-#: ../templates/networking/general.php:13 ../templates/wg/peers.php:38
-#: ../templates/wg/general.php:129
+#: ../templates/networking/general.php:13 ../templates/wg/peers.php:56
+#: ../templates/wg/general.php:127
 msgid "IP Address"
 msgstr "Địa chỉ IP"
 
@@ -3336,6 +3336,18 @@ msgstr "Bật tùy chọn này để hiển thị nhật ký gỡ lỗi <code>wg
 msgid "Enable peer"
 msgstr "Bật chế độ ngang hàng"
 
+#: ../templates/wg/peers.php:13
+msgid "Enable this option to encrypt traffic by creating a tunnel between RaspAP and this peer."
+msgstr "Bật tùy chọn này để mã hóa lưu lượng truy cập bằng cách tạo một đường hầm giữa RaspAP và thiết bị đối tác này."
+
+#: ../templates/wg/peers.php:14
+msgid "This option adds <code>client.conf</code> to the WireGuard configuration."
+msgstr "Tùy chọn này sẽ thêm tệ <code>p client.conf</code> vào cấu hình WireGuard."
+
+#: ../templates/wg/peers.php:20
+msgid "Peer public key"
+msgstr "Khóa công khai của đối tác"
+
 #: ../templates/wg/peers.php:33
 msgid "Use a pre-shared key"
 msgstr "Sử dụng khóa được chia sẻ trước"
@@ -3356,39 +3368,27 @@ msgstr "Được tạo khi lưu"
 msgid "Generate a new pre-shared key"
 msgstr "Tạo khóa được chia sẻ trước mới"
 
-#: ../templates/wg/peers.php:13
-msgid "Enable this option to encrypt traffic by creating a tunnel between RaspAP and this peer."
-msgstr "Bật tùy chọn này để mã hóa lưu lượng truy cập bằng cách tạo một đường hầm giữa RaspAP và thiết bị đối tác này."
-
-#: ../templates/wg/peers.php:14
-msgid "This option adds <code>client.conf</code> to the WireGuard configuration."
-msgstr "Tùy chọn này sẽ thêm tệ <code>p client.conf</code> vào cấu hình WireGuard."
-
-#: ../templates/wg/peers.php:20
-msgid "Peer public key"
-msgstr "Khóa công khai của đối tác"
-
-#: ../templates/wg/peers.php:31 ../templates/wg/general.php:125
+#: ../templates/wg/peers.php:49 ../templates/wg/general.php:123
 msgid "Local Port"
 msgstr "Cảng địa phương"
 
-#: ../templates/wg/peers.php:45
+#: ../templates/wg/peers.php:63
 msgid "Endpoint address"
 msgstr "Địa chỉ điểm cuối"
 
-#: ../templates/wg/peers.php:52
+#: ../templates/wg/peers.php:70
 msgid "Allowed IPs"
 msgstr "Các địa chỉ IP được phép"
 
-#: ../templates/wg/peers.php:59
+#: ../templates/wg/peers.php:77
 msgid "Persistent keepalive"
 msgstr "Giữ kết nối liên tục"
 
-#: ../templates/wg/peers.php:70
+#: ../templates/wg/peers.php:88
 msgid "Scan this QR code with your client to connect to this tunnel"
 msgstr "Hãy quét mã QR này bằng ứng dụng của bạn để kết nối với đường hầm này"
 
-#: ../templates/wg/peers.php:71
+#: ../templates/wg/peers.php:89
 msgid "or download the <code>client.conf</code> file to your device."
 msgstr "hoặc tải tệp <code>client.conf</code> về thiết bị của bạn."
 

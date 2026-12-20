@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: raspap\n"
 "Report-Msgid-Bugs-To: Bill Zimmerman <billzimmerman@gmail.com>\n"
-"POT-Creation-Date: 2026-12-19 17:59+0000\n"
+"POT-Creation-Date: 2026-12-20 16:21+0000\n"
 "PO-Revision-Date: 2026-07-05 23:45\n"
 "Last-Translator: \n"
 "Language-Team: Czech\n"
@@ -952,7 +952,7 @@ msgid "HTTP/HTTPS"
 msgstr "HTTP/HTTPS"
 
 #: ../plugins-available/Wireshark/templates/tabs/basic.php:120
-#: ../templates/wg/general.php:133
+#: ../templates/wg/general.php:131
 msgid "DNS"
 msgstr "DNS"
 
@@ -1171,7 +1171,7 @@ msgid "Token"
 msgstr "Token"
 
 #: ../plugins-available/Captive/templates/tabs/clientlist.php:23
-#: ../templates/networking/diagnostics.php:34 ../templates/wg/peers.php:73
+#: ../templates/networking/diagnostics.php:34 ../templates/wg/peers.php:91
 msgid "Download"
 msgstr "Stáhnout"
 
@@ -1949,8 +1949,8 @@ msgstr "Místní"
 
 #: ../templates/dashboard.php:54 ../templates/dashboard.php:60
 #: ../templates/dhcp/settings.php:39 ../templates/dhcp/clients.php:20
-#: ../templates/networking/general.php:13 ../templates/wg/peers.php:38
-#: ../templates/wg/general.php:129
+#: ../templates/networking/general.php:13 ../templates/wg/peers.php:56
+#: ../templates/wg/general.php:127
 msgid "IP Address"
 msgstr "IP adresa"
 
@@ -3345,6 +3345,18 @@ msgstr "Povolením této možnosti zobrazíte aktualizovaný protokol ladění <
 msgid "Enable peer"
 msgstr "Povolit vzájemné porovnávání"
 
+#: ../templates/wg/peers.php:13
+msgid "Enable this option to encrypt traffic by creating a tunnel between RaspAP and this peer."
+msgstr "Povolením této možnosti šifrujete přenosy vytvořením tunelu mezi RaspAP a tímto partnerem."
+
+#: ../templates/wg/peers.php:14
+msgid "This option adds <code>client.conf</code> to the WireGuard configuration."
+msgstr "Tato možnost přidá do konfigurace služby WireGuard <code>soubor client.conf.</code>"
+
+#: ../templates/wg/peers.php:20
+msgid "Peer public key"
+msgstr "Veřejný klíč partnera"
+
 #: ../templates/wg/peers.php:33
 msgid "Use a pre-shared key"
 msgstr "Použít předsdílený klíč"
@@ -3365,39 +3377,27 @@ msgstr "Vygeneruje se při uložení"
 msgid "Generate a new pre-shared key"
 msgstr "Vygenerovat nový předsdílený klíč"
 
-#: ../templates/wg/peers.php:13
-msgid "Enable this option to encrypt traffic by creating a tunnel between RaspAP and this peer."
-msgstr "Povolením této možnosti šifrujete přenosy vytvořením tunelu mezi RaspAP a tímto partnerem."
-
-#: ../templates/wg/peers.php:14
-msgid "This option adds <code>client.conf</code> to the WireGuard configuration."
-msgstr "Tato možnost přidá do konfigurace služby WireGuard <code>soubor client.conf.</code>"
-
-#: ../templates/wg/peers.php:20
-msgid "Peer public key"
-msgstr "Veřejný klíč partnera"
-
-#: ../templates/wg/peers.php:31 ../templates/wg/general.php:125
+#: ../templates/wg/peers.php:49 ../templates/wg/general.php:123
 msgid "Local Port"
 msgstr "Místní přístav"
 
-#: ../templates/wg/peers.php:45
+#: ../templates/wg/peers.php:63
 msgid "Endpoint address"
 msgstr "Adresa koncového bodu"
 
-#: ../templates/wg/peers.php:52
+#: ../templates/wg/peers.php:70
 msgid "Allowed IPs"
 msgstr "Povolené IP adresy"
 
-#: ../templates/wg/peers.php:59
+#: ../templates/wg/peers.php:77
 msgid "Persistent keepalive"
 msgstr "Trvalý keepalive"
 
-#: ../templates/wg/peers.php:70
+#: ../templates/wg/peers.php:88
 msgid "Scan this QR code with your client to connect to this tunnel"
 msgstr "Naskenujte tento QR kód pomocí klienta a připojte se k tomuto tunelu."
 
-#: ../templates/wg/peers.php:71
+#: ../templates/wg/peers.php:89
 msgid "or download the <code>client.conf</code> file to your device."
 msgstr "nebo stáhněte soubor <code>client.conf</code> do svého zařízení."
 

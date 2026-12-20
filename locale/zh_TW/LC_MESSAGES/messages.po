@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: raspap\n"
 "Report-Msgid-Bugs-To: Bill Zimmerman <billzimmerman@gmail.com>\n"
-"POT-Creation-Date: 2026-12-19 17:59+0000\n"
+"POT-Creation-Date: 2026-12-20 16:21+0000\n"
 "PO-Revision-Date: 2026-07-05 23:45\n"
 "Last-Translator: \n"
 "Language-Team: Chinese Traditional\n"
@@ -949,7 +949,7 @@ msgid "HTTP/HTTPS"
 msgstr "HTTP/HTTPS"
 
 #: ../plugins-available/Wireshark/templates/tabs/basic.php:120
-#: ../templates/wg/general.php:133
+#: ../templates/wg/general.php:131
 msgid "DNS"
 msgstr "DNS"
 
@@ -1168,7 +1168,7 @@ msgid "Token"
 msgstr "代幣"
 
 #: ../plugins-available/Captive/templates/tabs/clientlist.php:23
-#: ../templates/networking/diagnostics.php:34 ../templates/wg/peers.php:73
+#: ../templates/networking/diagnostics.php:34 ../templates/wg/peers.php:91
 msgid "Download"
 msgstr "下載"
 
@@ -1940,8 +1940,8 @@ msgstr "本地"
 
 #: ../templates/dashboard.php:54 ../templates/dashboard.php:60
 #: ../templates/dhcp/settings.php:39 ../templates/dhcp/clients.php:20
-#: ../templates/networking/general.php:13 ../templates/wg/peers.php:38
-#: ../templates/wg/general.php:129
+#: ../templates/networking/general.php:13 ../templates/wg/peers.php:56
+#: ../templates/wg/general.php:127
 msgid "IP Address"
 msgstr "IP 位址"
 
@@ -3336,6 +3336,18 @@ msgstr ""
 msgid "Enable peer"
 msgstr ""
 
+#: ../templates/wg/peers.php:13
+msgid "Enable this option to encrypt traffic by creating a tunnel between RaspAP and this peer."
+msgstr ""
+
+#: ../templates/wg/peers.php:14
+msgid "This option adds <code>client.conf</code> to the WireGuard configuration."
+msgstr ""
+
+#: ../templates/wg/peers.php:20
+msgid "Peer public key"
+msgstr ""
+
 #: ../templates/wg/peers.php:33
 msgid "Use a pre-shared key"
 msgstr "使用預先共用金鑰"
@@ -3356,39 +3368,27 @@ msgstr "儲存時產生"
 msgid "Generate a new pre-shared key"
 msgstr "產生新的預先共用金鑰"
 
-#: ../templates/wg/peers.php:13
-msgid "Enable this option to encrypt traffic by creating a tunnel between RaspAP and this peer."
-msgstr ""
-
-#: ../templates/wg/peers.php:14
-msgid "This option adds <code>client.conf</code> to the WireGuard configuration."
-msgstr ""
-
-#: ../templates/wg/peers.php:20
-msgid "Peer public key"
-msgstr ""
-
-#: ../templates/wg/peers.php:31 ../templates/wg/general.php:125
+#: ../templates/wg/peers.php:49 ../templates/wg/general.php:123
 msgid "Local Port"
 msgstr ""
 
-#: ../templates/wg/peers.php:45
+#: ../templates/wg/peers.php:63
 msgid "Endpoint address"
 msgstr ""
 
-#: ../templates/wg/peers.php:52
+#: ../templates/wg/peers.php:70
 msgid "Allowed IPs"
 msgstr ""
 
-#: ../templates/wg/peers.php:59
+#: ../templates/wg/peers.php:77
 msgid "Persistent keepalive"
 msgstr ""
 
-#: ../templates/wg/peers.php:70
+#: ../templates/wg/peers.php:88
 msgid "Scan this QR code with your client to connect to this tunnel"
 msgstr ""
 
-#: ../templates/wg/peers.php:71
+#: ../templates/wg/peers.php:89
 msgid "or download the <code>client.conf</code> file to your device."
 msgstr ""
 
