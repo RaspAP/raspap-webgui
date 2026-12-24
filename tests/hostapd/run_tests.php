@@ -1,6 +1,6 @@
 <?php
 /**
- * Tests for the 802.11ax/be settings written to hostapd.conf
+ * Tests for the 802.11 mode settings written to hostapd.conf
  *
  * Usage: php tests/hostapd/run_tests.php
  */
@@ -106,6 +106,19 @@ foreach (['ax', 'be'] as $mode) {
     check('keeps the 80 MHz center frequency index',
         lines($config, 'vht_oper_centr_freq_seg0_idx') === ['vht_oper_centr_freq_seg0_idx=42'],
         implode(', ', lines($config, 'vht_oper_centr_freq_seg0_idx')));
+}
+
+// 5 GHz has fixed 40 MHz pairs, with any other pair hostapd falls back to 20 MHz
+$pairs = [[36, 40], [44, 48], [52, 56], [60, 64], [100, 104], [108, 112], [116, 120],
+    [124, 128], [132, 136], [140, 144], [149, 153], [157, 161], [165, 169], [173, 177]];
+foreach (['ac', 'ax'] as $mode) {
+    echo "buildConfig() 802.11$mode, 40 MHz pairs on 5 GHz\n";
+    foreach ($pairs as [$lower, $upper]) {
+        foreach ([$lower => 'HT40+', $upper => 'HT40-'] as $channel => $direction) {
+            $htCapab = implode('', lines(build($mode, $channel), 'ht_capab'));
+            check("channel $channel uses $direction", strpos($htCapab, "[$direction]") !== false, $htCapab);
+        }
+    }
 }
 
 echo "buildConfig() 802.11n\n";

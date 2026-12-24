@@ -738,49 +738,11 @@ class HostapdManager
 
         // 5 GHz band
         if ($is5GHz) {
-            if ($chwidthMHz == 40) {
-                // for pure 40 MHz mode
-                if (in_array($channel, [36, 44, 52, 60, 100, 108, 116, 124, 132, 140, 149, 157, 165, 173])) {
-                    return 'HT40+';
-                } else {
-                    return 'HT40-';
-                }
+            // 802.11 defines fixed 40 MHz pairs (36+40, 44+48, ...), 80 and 160 MHz channels use the same ones
+            if (in_array($channel, [36, 44, 52, 60, 100, 108, 116, 124, 132, 140, 149, 157, 165, 173])) {
+                return 'HT40+';
             }
-
-            if ($chwidthMHz >= 80) {
-                // for 80 MHz and wider, determine based on position within the 80 MHz block
-                // lower half of 80 MHz block uses HT40+, upper half uses HT40-
-
-                // determine which 80 MHz block this channel belongs to
-                if ($channel >= 36 && $channel <= 48) {
-                    // block: 36, 40, 44, 48 (center 42)
-                    return ($channel <= 40) ? 'HT40+' : 'HT40-';
-                }
-                if ($channel >= 52 && $channel <= 64) {
-                    // block: 52, 56, 60, 64 (center 58)
-                    return ($channel <= 56) ? 'HT40+' : 'HT40-';
-                }
-                if ($channel >= 100 && $channel <= 112) {
-                    // block: 100, 104, 108, 112 (center 106)
-                    return ($channel <= 104) ? 'HT40+' : 'HT40-';
-                }
-                if ($channel >= 116 && $channel <= 128) {
-                    // block: 116, 120, 124, 128 (center 122)
-                    return ($channel <= 120) ? 'HT40+' : 'HT40-';
-                }
-                if ($channel >= 132 && $channel <= 144) {
-                    // block: 132, 136, 140, 144 (center 138)
-                    return ($channel <= 136) ? 'HT40+' : 'HT40-';
-                }
-                if ($channel >= 149 && $channel <= 161) {
-                    // block: 149, 153, 157, 161 (center 155)
-                    return ($channel <= 153) ? 'HT40+' : 'HT40-';
-                }
-                if ($channel >= 165 && $channel <= 177) {
-                    // block: 165, 169, 173, 177 (center 171)
-                    return ($channel <= 169) ? 'HT40+' : 'HT40-';
-                }
-            }
+            return 'HT40-';
         }
 
         // default fallback
