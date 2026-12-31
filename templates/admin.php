@@ -14,7 +14,7 @@
         <!-- Nav tabs -->
         <div class="nav-tabs-wrapper">
           <ul class="nav nav-tabs">
-            <?php if ($nonprivEnabled): ?>
+            <?php if (RASPI_MONITOR_ENABLED): ?>
             <li class="nav-item"><a class="nav-link active" id="authlogintab" href="#authlogin" aria-controls="login" data-bs-toggle="tab"><?php echo _("Login"); ?></a></li>
             <?php else: ?>
             <li class="nav-item"><a class="nav-link active" id="authgeneraltab" href="#authgeneral" aria-controls="basic" data-bs-toggle="tab"><?php echo _("Basic"); ?></a></li>
@@ -25,7 +25,7 @@
 
         <!-- Tab panes -->
         <div class="tab-content">
-          <?php if ($nonprivEnabled): ?>
+          <?php if (RASPI_MONITOR_ENABLED): ?>
           <?php echo renderTemplate("admin/login", $__template_data) ?>
           <?php else: ?>
           <?php echo renderTemplate("admin/general", $__template_data) ?>
@@ -94,33 +94,3 @@
     </div>
   </div>
 </div>
-
-<!-- modal logout -->
-<div class="modal fade" tabindex="-1" role="dialog" id="auth-save-logout" aria-labelledby="ModalLabel" aria-hidden="true">
-  <div class="modal-dialog" role="document">
-    <div class="modal-content">
-      <div class="modal-header">
-        <div class="modal-title" id="ModalLabel"><i class="fas fa-sign-out-alt me-2"></i><?php echo _("Logout and enable limited user mode"); ?></div>
-      </div>
-      <div class="modal-body">
-        <form role="form" id="auth-logout" action="auth_conf" method="POST">
-        <input type="hidden" name="authlogout" value="1">
-        <input type="hidden" name="nonprivEnabled" value="1">
-        <input type="hidden" id="modal_limited_user" name="modal_limited_user">
-        <input type="hidden" id="modal_limited_pass" name="modal_limited_pass">
-        <?php echo \RaspAP\Tokens\CSRF::hiddenField(); ?>
-        <div class="row">
-          <div class="col-md-12 mb-3 mt-1">
-            <?php echo _("This action will save the limited user's credentials and logout the current admin user. Save and enable limited privilege mode?"); ?>
-          </div>
-        </div>
-      </div><!-- modal-body -->
-      <div class="modal-footer">
-        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal"><?php echo _("Cancel"); ?></button>
-        <button type="button" class="btn btn-outline-primary" name="authlogout" id="authlogout"><?php echo _("Save and logout"); ?></button>
-      </div>
-      </form>
-    </div>
-  </div>
-</div>
-

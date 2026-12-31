@@ -10,7 +10,6 @@ function DisplayLogin()
 {
     // initialize auth object
     $auth = new \RaspAP\Auth\HTTPAuth;
-    $role = !$auth->isNonPrivileged() ? 'admin' : null;
     $status = null;
     $redirectUrl = null;
     $changeRequired = RASPI_AUTH_ENABLED && $auth->isPasswordChangeRequired();
@@ -35,7 +34,7 @@ function DisplayLogin()
             $wait = $limiter->waitTime($client);
             if ($wait > 0) {
                 $status = loginLockMessage($wait);
-            } elseif ($auth->login($username, $password, $role)) {
+            } elseif ($auth->login($username, $password)) {
                 $limiter->success($client);
                 $config = $auth->getAuthConfig();
                 header('Location: ' . $redirectUrl);
@@ -74,7 +73,7 @@ function changeDefaultPassword(\RaspAP\Auth\HTTPAuth $auth, string $newpass, str
         return _("New passwords do not match");
     }
     $messages = new \RaspAP\Messages\StatusMessage;
-    updateAdminCredentials(null, $newpass, null, $auth->getAuthConfig(), $messages);
+    updateAdminCredentials(null, $newpass, $auth->getAuthConfig(), $messages);
 
     // read the file again to confirm that the new password was saved
     $saved = (new \RaspAP\Auth\HTTPAuth)->getAuthConfig();
