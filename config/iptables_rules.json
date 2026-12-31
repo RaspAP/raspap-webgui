@@ -96,7 +96,7 @@
             "name": "NAT for access point",
             "comment": "Masquerading needed for access point",
             "rules": [
-                "-t nat -A POSTROUTING -j MASQUERADE"
+                "-t nat -A POSTROUTING ! -o lo -j MASQUERADE"
             ]
         },
         {
