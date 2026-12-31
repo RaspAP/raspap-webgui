@@ -7,23 +7,23 @@
   },
   "HaGeZi/hosts": {
     "hagezi/hosts (Light)": {
-      "list_url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/hosts/light.txt",
+      "list_url": "https://raw.githubusercontent.com/hagezi/dns-blocklists-legacy/main/hosts/light.txt",
       "dest_file": "hostnames.txt"
     },
     "hagezi/hosts (Normal)": {
-      "list_url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/hosts/multi.txt",
+      "list_url": "https://raw.githubusercontent.com/hagezi/dns-blocklists-legacy/main/hosts/multi.txt",
       "dest_file": "hostnames.txt"
     },
     "hagezi/hosts (Pro)": {
-      "list_url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/hosts/pro.txt",
+      "list_url": "https://raw.githubusercontent.com/hagezi/dns-blocklists-legacy/main/hosts/pro.txt",
       "dest_file": "hostnames.txt"
     },
     "hagezi/hosts (Pro++)": {
-      "list_url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/hosts/pro.plus.txt",
+      "list_url": "https://raw.githubusercontent.com/hagezi/dns-blocklists-legacy/main/hosts/pro.plus.txt",
       "dest_file": "hostnames.txt"
     },
     "hagezi/hosts (Ultimate)": {
-      "list_url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/hosts/ultimate.txt",
+      "list_url": "https://raw.githubusercontent.com/hagezi/dns-blocklists-legacy/main/hosts/ultimate.txt",
       "dest_file": "hostnames.txt"
     }
   },
@@ -38,6 +38,12 @@
     },
     "oisd/nsfw": {
       "list_url": "https://nsfw.oisd.nl/dnsmasq",
+      "dest_file": "domains.txt"
+    }
+  },
+  "NetAPI/domains": {
+    "netapi/phishing": {
+      "list_url": "https://netapi.com/api2/netapi-compromised-domains-short-dnsmasq.txt",
       "dest_file": "domains.txt"
     }
   }
