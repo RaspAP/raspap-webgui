@@ -116,8 +116,7 @@ class HTTPAuth
             return false;
         }
         if (!isset($_SESSION['password_change_required'])) {
-            $_SESSION['password_change_required'] = !$this->isNonPrivileged()
-                && $this->isDefaultPassword()
+            $_SESSION['password_change_required'] = $this->isDefaultPassword()
                 && $this->graceLoginsLeft() === 0;
         }
         return $_SESSION['password_change_required'];
@@ -234,21 +233,20 @@ class HTTPAuth
     }
 
     /*
-     * Attempt to login a user with supplied credentials
+     * Attempt to login the admin user with supplied credentials
      * @var string $user
      * @var string $pass
-     * @var string $role optional
      * return boolean
      */
-    public function login(string $user, string $pass, ?string $role = null)
+    public function login(string $user, string $pass)
     {
-        if ($this->isValidCredentials($user, $pass, $role)) {
+        if ($this->isValidCredentials($user, $pass)) {
             // a new session id, so a session id from before the login is not valid
             session_regenerate_id(true);
             $_SESSION['user_id'] = $user;
             // check for the default password again on the next request
             unset($_SESSION['password_change_required']);
-            if ($role === 'admin' && $this->graceLogins() > 0) {
+            if ($this->graceLogins() > 0) {
                 // the plain text check avoids a second slow password_verify()
                 if (!hash_equals(self::DEFAULT_ADMIN_PASS, $pass)) {
                     self::clearDefaultLoginCount();
@@ -297,71 +295,19 @@ class HTTPAuth
                 fclose($auth_details);
             }
         }
-        if (file_exists(RASPI_CONFIG . '/limited.auth')) {
-            if ($auth_details = fopen(RASPI_CONFIG . '/limited.auth', 'r')) {
-                $config['limited_user'] = trim(fgets($auth_details));
-                $config['limited_pass'] = trim(fgets($auth_details));
-                fclose($auth_details);
-            }
-        }
         return $config;
     }
 
     /*
-     * Gets the current non-privileged user setting
-     * return boolean $nonprivilegedBit
-     */
-    public function isNonPrivileged()
-    {
-        $nonprivilegedBit = 0;
-        $file = RASPI_CONFIG . '/raspap.auth';
-        if (file_exists($file)) {
-            $lines = file($file, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
-            if (count($lines) == 3) {
-                $nonprivilegedBit = trim($lines[2]);
-            }
-        }
-        return $nonprivilegedBit;
-    }
-
-    /*
-     * Validates a set of credentials
+     * Validates the admin credentials
      * @var string $user
      * @var string $pass
-     * @var string $role optional
      * return boolean
      */
-    protected function isValidCredentials(string $user, string $pass, ?string $role = null)
+    protected function isValidCredentials(string $user, string $pass)
     {
-        return $this->validateUser($user, $role) && $this->validatePassword($pass, $role);
-    }
-
-    /**
-     * Validates a user
-     *
-     * @param string $user
-     * @param string $role optional
-     */
-    protected function validateUser(string $user, ?string $role = null)
-    {
-        if ($role === 'admin') {
-            return $user === $this->auth_config['admin_user'];
-        }
-        return $user == $this->auth_config['limited_user'];
-    }
-
-    /**
-     * Validates a password
-     *
-     * @param string $pass
-     * @param string $role optional
-     */
-    protected function validatePassword(string $pass, ?string $role = null)
-    {
-        if ($role === 'admin') {
-            return password_verify($pass, $this->auth_config['admin_pass']);
-        }
-        return password_verify($pass, $this->auth_config['limited_pass']);
+        return $user === $this->auth_config['admin_user']
+            && password_verify($pass, $this->auth_config['admin_pass']);
     }
 
 }
